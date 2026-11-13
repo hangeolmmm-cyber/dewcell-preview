@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<style>.tools{display:none!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DewCell | DewCell</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero{height:100vh;min-height:680px;overflow:hidden;color:#fff;display:flex;align-items:center;background:#0b2c47}
+.hero .bg{position:absolute;inset:-4%;background:url(images/hero.jpg) center/cover no-repeat;transform:scaleX(-1);animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scaleX(-1) scale(1)}to{transform:scaleX(-1) scale(1.07)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,32,54,.9) 0%,rgba(11,44,71,.68) 38%,rgba(30,111,168,.12) 72%,rgba(30,111,168,0) 100%),linear-gradient(0deg,rgba(8,32,54,.5),transparent 30%),linear-gradient(180deg,rgba(8,32,54,.45),transparent 18%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero .eyebrow{color:var(--orange-l)}
+.hero h1{font-size:clamp(40px,6.4vw,84px);font-weight:700;line-height:1.12;letter-spacing:-.03em;margin-top:18px}
+.hero h1 .en{display:block;font-family:var(--en);font-weight:300;font-size:clamp(20px,2.4vw,30px);margin-top:18px;opacity:.92;letter-spacing:0}
+.hero p{font-size:18px;opacity:.85;margin-top:24px;max-width:540px}
+.hero .btn{margin-top:40px;background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.hero .btn:hover{background:var(--orange);border-color:var(--orange)}
+.scroll{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-family:var(--en);font-size:11px;letter-spacing:.3em;opacity:.7;text-align:center;z-index:2}
+.scroll i{display:block;width:1px;height:46px;background:linear-gradient(#fff,transparent);margin:10px auto 0}
+.about .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center}
+.quote{font-size:clamp(22px,2.3vw,30px);font-weight:600;line-height:1.55;color:var(--navy);letter-spacing:-.02em;margin-top:20px}
+.quote em{font-style:normal;color:var(--orange)}
+.desc{color:var(--sub);margin-top:22px;font-size:16.5px}
+.visual{aspect-ratio:4/3.4;border-radius:24px;overflow:hidden;background:url(images/about.jpg) 30% center/cover}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:100px;border-top:1px solid var(--line)}
+.stat{padding:34px 28px 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{font-family:var(--en);font-size:44px;font-weight:600;color:var(--blue);letter-spacing:-.02em;line-height:1}
+.stat b sup{font-size:18px;color:var(--orange);margin-left:4px;vertical-align:top}
+.stat span{display:block;color:var(--sub);font-size:15px;margin-top:12px}
+.tech{background:var(--bg2)}
+.tech .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.flow{margin-top:56px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:24px;padding:48px;position:relative;overflow:hidden}
+.flow::before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(243,152,0,.3),transparent 65%)}
+.flow .tm{font-family:var(--en);font-size:40px;font-weight:600;position:relative}
+.flow .tm sup{font-size:16px;color:var(--orange-l)}
+.flow .tm small{display:block;font-size:15px;font-weight:400;opacity:.75;margin-top:6px;font-family:'Pretendard'}
+.fsteps{display:grid;grid-template-columns:3fr 4fr;gap:16px;margin-top:34px;position:relative}
+.fst{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px 20px}
+.fst .lb{font-family:var(--en);font-size:12.5px;letter-spacing:.08em;color:var(--orange-l)}
+.fst .lb b{color:#fff;font-family:'Pretendard';font-size:15px;margin-left:8px;letter-spacing:0}
+.nodes{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:16px}
+.node{flex:1;text-align:center;font-size:13px}
+.node img{height:62px;width:auto;margin:0 auto 8px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.ar{color:var(--orange-l);font-size:18px;flex:none}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.tcard{background:#fff;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:42% 1fr;border:1px solid var(--line);transition:.3s}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(11,44,71,.08)}
+.tcard .timg{background-size:cover;background-position:center;min-height:210px}
+.tcard .tb{padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.tcard .k{font-family:var(--en);font-size:13px;color:var(--blue);font-weight:600;letter-spacing:.08em}
+.tcard h3{font-size:22px;color:var(--navy);margin-top:8px}
+.tcard p{color:var(--sub);font-size:15px;margin-top:8px}
+.ca{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.3s}
+.tcard:hover .ca{background:var(--orange);border-color:var(--orange);color:#fff}
+.ncards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.ncard{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);transition:.3s;display:flex;flex-direction:column}
+.ncard:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(11,44,71,.1)}
+.ncard .thumb{aspect-ratio:16/10;background-size:cover;background-position:center}
+.ncard .body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.tag{font-family:var(--en);font-size:12px;font-weight:600;color:var(--orange);letter-spacing:.1em}
+.ncard h3{font-size:18px;line-height:1.45;color:var(--navy);margin-top:10px}
+.ncard p{color:var(--sub);font-size:14.5px;margin-top:10px;flex:1}
+.ncard time{font-family:var(--en);font-size:13px;color:#98a4ad;margin-top:18px}
+.rowhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+@media (max-width:960px){.about .grid,.fsteps,.cards2,.ncards{grid-template-columns:1fr;gap:28px}.stats{grid-template-columns:1fr 1fr}.stat{border-right:0;padding:28px 0 0}.flow{padding:30px 22px}.tcard{grid-template-columns:1fr}}
+
+.ptw{overflow-x:auto;margin-top:40px}
+.pt{width:100%;min-width:900px;border-collapse:collapse;font-size:14px}
+.pt thead th{color:var(--orange);font-weight:600;font-size:14.5px;padding:16px 10px;border-top:2px solid var(--orange);border-bottom:1px solid #f6c983;text-align:center;font-family:var(--en);vertical-align:middle}
+.pt thead th small{display:block;font-size:12px;opacity:.8}
+.pt thead th.com .ss{display:flex;justify-content:space-around;font-size:12px;margin-top:6px;padding-top:6px;border-top:1px solid #f6c983}
+.pt td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.pt td.cat{font-weight:600;color:var(--navy);font-size:13px;line-height:1.4;background:#fff;border-right:1px solid var(--line)}
+.pt td.ind{font-size:13.5px;color:var(--ink);line-height:1.45}
+.pt td.ind small{display:block;color:var(--sub);font-size:12px}
+.cbtn{background:none;border:0;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border-radius:10px;position:relative;color:var(--navy);transition:.2s}
+.cbtn b{font-family:var(--en);font-size:15px}
+.cbtn small{font-size:12px;color:var(--sub)}
+.cbtn .pm{font-style:normal;position:absolute;right:-14px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-size:14px;line-height:20px;font-weight:700;transition:.2s}
+.pr.hl td.code{background:#fff8ec}
+.pr.hl .cbtn small{color:var(--orange)}
+.pr:hover td:not(.cat){background:var(--bg2)}
+.pr.open td:not(.cat){background:var(--blue-l)}
+.pr.open .pm{background:var(--orange);color:#fff;transform:translateY(-50%) rotate(45deg)}
+.pbar{height:30px;background:#eef1f4;position:relative;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+.pbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ffb726,#f39800);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);width:0;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.in .pbar i,.pbar.go i{width:var(--w)}
+.dr td{padding:0;background:#fbfdff;text-align:left;border-bottom:0}
+.dr .dbox{display:none}
+.dr.open .dbox{display:grid}
+.dr.open td{border-bottom:1px solid var(--line)}
+.dbox{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;padding:36px 36px 40px;align-items:center;border-left:3px solid var(--orange)}
+.dtxt .dk{display:flex;align-items:baseline;gap:12px}
+.dtxt .dk b{font-family:var(--en);font-size:28px;color:var(--navy)}
+.dtxt .dk span{font-size:16px;color:var(--sub)}
+.dtxt h4{font-size:17px;color:var(--blue);margin-top:14px;line-height:1.5}
+.dtxt p{font-size:15px;color:var(--ink);margin-top:12px;line-height:1.75}
+.dtxt p.tgt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--sub)}
+.dtxt p.tgt b{display:block;color:var(--navy);margin-bottom:4px}
+.dtxt .empty{color:#9aa8b2;display:inline-block;padding:4px}
+.dimg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.dimg img{width:100%;height:auto;border-radius:8px}
+@media (max-width:960px){.dbox{grid-template-columns:1fr;padding:24px}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <div class="wrap hd">
+    <a href="dewcell_main_draft.html" class="logo" aria-label="DewCell 홈"><img class="lw" src="images/logo_w.png" alt="DewCell"><img class="lc" src="images/logo.png" alt="DewCell"></a>
+    <nav class="gnb"><div class=""><a href="about-company.html">회사소개</a><div class="sub"><a href="about-company.html" class="">기업소개</a><a href="about-executives.html" class="">경영진</a><a href="about-history.html" class="">연혁</a><a href="about-location.html" class="">오시는 길</a></div></div><div class=""><a href="platform-platelet.html">플랫폼기술</a><div class="sub"><a href="platform-platelet.html" class="">인공혈소판 대량생산</a><a href="platform-nk.html" class="">자가 NK세포 대량생산</a></div></div><div class=""><a href="pipeline.html">파이프라인</a><div class="sub"><a href="pipeline.html" class="">파이프라인</a><a href="pipeline.html#dcb-101" class="">DCB 101</a><a href="pipeline.html#dcb-103" class="">DCB 103</a><a href="pipeline.html#dcb-301" class="">DCB 301</a></div></div><div class=""><a href="news.html">NEWS/NOTICE</a><div class="sub"><a href="news.html" class="">뉴스</a><a href="notice.html" class="">공지</a></div></div></nav>
+    <div class="lang">KR <span>/ EN</span></div>
+    <button class="burger" aria-label="메뉴">☰</button>
+  </div>
+  <div class="memo" style="top:96px">헤더: 스크롤 효과 '고정' + 기본 상태 투명 / 스크롤·마우스오버 시 흰 배경. 메뉴는 드롭다운(세로) 하위 메뉴. 공시정보는 페이지만 만들고 메뉴에서 숨김.</div>
+</header>
+<section class="hero" id="top">
+  <div class="bg" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">Artificial Platelet Platform</div>
+    <h1 class="rv">줄기세포로 만드는<br>수혈용 인공혈소판<span class="en">Revolutionizing Healthcare with Platelet Technology</span></h1>
+    <p class="rv">듀셀은 줄기세포 기반 인공혈소판 대량생산 기술로<br>혈소판이 필요한 모든 환자에게 안정적인 공급을 만듭니다.</p>
+    <a href="about-company.html" class="btn rv">Discover DewCell <span class="arr">→</span></a>
+  </div>
+  <div class="scroll">SCROLL<i></i></div>
+  <div class="memo" style="top:110px">히어로: 스트립 배경 이미지(좌우 반전) + 그라데이션 박스. 배경은 언제든 교체 가능하도록 이미지 1장으로 구성.</div>
+</section>
+
+<section class="pg about">
+  <div class="memo">2단 컬럼 + 4열 숫자. 숫자·문구는 텍스트라 바로 수정 가능.</div>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="eyebrow rv">About Us</div>
+        <p class="quote rv">물의 최소 단위 <em>이슬(Dew)</em>과<br>생명의 최소 단위 <em>세포(Cell)</em>.</p>
+        <p class="desc rv">이슬이 모여 강과 바다를 이루듯, 듀셀 임직원들의 작은 아이디어와 노력이 모여 환자와 환자 가족들의 삶에 큰 변화를 만듭니다.</p>
+        <a href="about-company.html" class="btn rv" style="margin-top:34px">회사소개 <span class="arr">→</span></a>
+      </div>
+      <div class="visual rv"></div>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><b>2021</b><span>설립 (10.13)</span></div>
+      <div class="stat rv"><b>50<sup>L</sup></b><span>세계 최초 50L 배양기<br>인공혈소판 생산</span></div>
+      <div class="stat rv"><b>GMP</b><span>안양공장 인수 완료</span></div>
+      <div class="stat rv"><b>2028</b><span>코스닥 상장 목표</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg tech">
+  <div class="memo">플랫폼 박스: 컨테이너(블루 그라데이션) + 공정 아이콘(클라이언트 제공 이미지). 하단 카드 2개는 플랫폼기술 하위 페이지 링크.</div>
+  <div class="wrap">
+    <div class="top">
+      <div><div class="eyebrow rv">Platform Technology</div><h2 class="h2 rv">줄기세포 유래 인공혈소판<br>대량생산 플랫폼</h2></div>
+      <a href="platform-platelet.html" class="btn rv">플랫폼기술 <span class="arr">→</span></a>
+    </div>
+    <div class="flow rv">
+      <div class="tm">en-aPLT<sup>™</sup><small>engineered artificial Platelet · 인공혈소판 플랫폼</small></div>
+      <div class="fsteps">
+        <div class="fst"><div class="lb">STEP 1<b>분화</b></div><div class="nodes">
+          <div class="node"><img src="images/proc_ipsc.png" alt="">iPSCs</div><span class="ar">→</span>
+          <div class="node"><img src="images/proc_hsc.png" alt="">조혈모세포</div><span class="ar">→</span>
+          <div class="node"><img src="images/proc_mkp.png" alt="">거핵전구세포</div></div></div>
+        <div class="fst"><div class="lb">STEP 2<b>배양 · 정제</b></div><div class="nodes">
+          <div class="node"><img src="images/proc_mk.png" alt="">거핵세포</div><span class="ar">→</span>
+          <div class="node"><img src="images/proc_plt.png" alt="">인공혈소판</div><span class="ar">→</span>
+          <div class="node"><img src="images/proc_bioreactor.png" alt="">바이오리액터</div><span class="ar">→</span>
+          <div class="node"><img src="images/proc_purify.png" alt="">정제</div></div></div>
+      </div>
+    </div>
+    <div class="cards2">
+      <a href="platform-platelet.html" class="tcard rv"><div class="timg" style="background-image:url(images/platelet.jpg)"></div><div class="tb"><div><div class="k">ARTIFICIAL PLATELET</div><h3>인공혈소판 대량생산</h3><p>줄기세포 분화부터 바이오리액터 배양·정제까지, en-aPLT™ 플랫폼</p></div><span class="ca">→</span></div></a>
+      <a href="platform-nk.html" class="tcard rv"><div class="timg" style="background-image:url(images/ipsc.jpg)"></div><div class="tb"><div><div class="k">AUTOLOGOUS NK CELL</div><h3>자가 NK세포 대량생산</h3><p class="chk">세부 내용은 추후 확정 예정입니다.</p></div><span class="ca">→</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="memo">파이프라인 표: 코드 클릭 시 설명 펼침(Wix '접이식 텍스트' 또는 CMS + 확장 박스). 막대 길이만 바꾸면 단계 수정.</div>
+  <div class="wrap">
+    <div class="rowhead"><div><div class="eyebrow rv">Pipeline</div><h2 class="h2 rv">파이프라인</h2><p class="lead rv">코드를 누르면 상세 설명을 볼 수 있습니다.</p></div>
+    <a href="pipeline.html" class="btn rv">전체 파이프라인 <span class="arr">→</span></a></div>
+    <div class="ptw"><table class="pt"><colgroup><col style="width:15%"><col style="width:13%"><col style="width:26%"><col style="width:11.5%"><col style="width:11.5%"><col style="width:11.5%"><col style="width:11.5%"></colgroup>
+<thead><tr><th>Categories</th><th>Project Code<small>(indication)</small></th><th>Indication description</th><th>Discovery</th><th>Pre-clinical</th><th>IND</th><th>Clinical</th></tr></thead>
+<tbody><tr class="pr hl" data-k="dcb-101"><td class="cat" rowspan="2">Regenerative medicine<br>and Blood transfusion</td><td class="code"><button type="button" class="cbtn" aria-expanded="false"><b>DCB-101</b><small>(en-aPLT™)</small><i class="pm">+</i></button></td><td class="ind">응급 수혈 환자를 위한 인공 혈소판<small>(engineered artificial platelet)</small></td><td class="barc" colspan="4"><div class="pbar"><i style="--w:44%"></i></div></td></tr>
+<tr class="dr" id="dcb-101"><td colspan="6"><div class="dbox"><div class="dtxt"><div class="dk"><b>DCB 101</b><span>수혈용 인공 혈소판</span></div><h4>en-aPLT™ (engineered artificial Platelet), 줄기세포 유래 수혈용 인공혈소판</h4><p>혈소판 수혈은 이미 생긴 출혈을 멈추는 <b>지혈</b>과, 출혈이 예상될 때 막는 <b>예방</b> 두 가지 목적으로 쓰입니다. DCB 101은 줄기세포에서 대량 생산한 인공혈소판으로 이 수요에 대응하는 수혈용 치료제입니다.</p><p class="tgt"><b>출혈 예방 수혈 대상</b>백혈병, 재생불량성 빈혈, 혈소판 기능 이상증, 특발혈소판감소자색반병(ITP), 신생아 동종면역성 혈소판감소증(NAIT) 등</p></div><div class="dimg"><img src="images/dcb101.png" alt="DCB 101 설명 그림"></div></div></td></tr><tr class="pr" data-k="dcb-102"><td class="cat" rowspan="8">Pharmaceutical<br>Products</td><td class="code"><button type="button" class="cbtn" aria-expanded="false"><b>DCB-102</b><small>(CITP)</small><i class="pm">+</i></button></td><td class="ind">항암치료에 의해 발생하는 혈소판 감소증 치료<small>(Chemotherapy-induced Thrombocytopenia)</small></td><td class="barc" colspan="4"><div class="pbar"><i style="--w:25%"></i></div></td></tr>
+<tr class="dr" id="dcb-102"><td colspan="6"><div class="dbox"><div class="dtxt"><p class="empty chk">상세 설명 준비 중 · 내용 수급 필요</p></div></div></td></tr><tr class="pr hl" data-k="dcb-103"><td class="code"><button type="button" class="cbtn" aria-expanded="false"><b>DCB-103</b><small>(i-aPLP™)</small><i class="pm">+</i></button></td><td class="ind">재생 의약 타겟 혈소판 풍부 혈장<small>(iPSC-derived artificial Platelet-Like Particle)</small></td><td class="barc" colspan="4"><div class="pbar"><i style="--w:44%"></i></div></td></tr>
+<tr class="dr" id="dcb-103"><td colspan="6"><div class="dbox"><div class="dtxt"><div class="dk"><b>DCB 103</b><span>치료용 인공 혈소판</span></div><h4>i-aPLP™ (iPSC-derived artificial Platelet-Like Particle), 유도만능줄기세포 분화 유래 인공혈소판유사체</h4><p>혈소판은 활성화되면 성장인자를 방출해 조직 재생을 돕습니다. DCB 103은 이 성질을 이용해 근골격계 손상, 만성 상처, 모발, 치과 등 조직 재생 분야에 적용하는 것을 목표로 하며, <b>첫 적응증은 골관절염</b>입니다.</p></div><div class="dimg"><img src="images/dcb103.png" alt="DCB 103 설명 그림"></div></div></td></tr><tr class="pr" data-k="dcb-104"><td class="code"><button type="button" class="cbtn" aria-expanded="false"><b>DCB-104</b><small>(DITP)</small><i class="pm">+</i></button></td><td class="ind">복합질환(간병변, 신장질환)의 치료 약물에 의해 발생하는 혈소판 감소증 치료<small>(Drug-induced Thrombocytopenia)</small></td><td class="barc" colspan="4"><div class="pbar"><i style="--w:25%"></i></div></td></tr>
+<tr class="dr" id="dcb-104"><td colspan="6"><div class="dbox"><div class="dtxt"><p class="empty chk">상세 설명 준비 중 · 내용 수급 필요</p></div></div></td></tr><tr class="pr" data-k="dcb-105"><td class="code"><button type="button" class="cbtn" aria-expanded="false"><b>DCB-105</b><small>(Inherited-TP)</small><i class="pm">+</i></button></td><td class="ind">유전적 요인에 의한 혈소판 기능 결핍으로 인한 혈소판 감소증 치료<small>(Inherited Thrombocytopenia)</small></td><td class="barc" colspan="4"><div class="pbar"><i style="--w:25%"></i></div></td></tr>
+<tr class="dr" id="dcb-105"><td colspan="6"><div class="dbox"><div class="dtxt"><p class="empty chk">상세 설명 준비 중 · 내용 수급 필요</p></div></div></td></tr><tr class="pr" data-k="dcb-401"><td class="cat" rowspan="2">Beauty &amp; Esthetic</td><td class="code"><button type="button" class="cbtn" aria-expanded="false"><b>DCB-401</b><small>(MKP)</small><i class="pm">+</i></button></td><td class="ind">MKP 배양액<small>(Megakaryocyte progenitor conditioned medium)</small></td><td class="barc" colspan="4"><div class="pbar"><i style="--w:12%"></i></div></td></tr>
+<tr class="dr" id="dcb-401"><td colspan="6"><div class="dbox"><div class="dtxt"><p class="empty chk">상세 설명 준비 중 · 내용 수급 필요</p></div></div></td></tr></tbody></table></div><div class="ptw"><table class="pt"><colgroup><col style="width:15%"><col style="width:13%"><col style="width:26%"><col style="width:11.5%"><col style="width:11.5%"><col style="width:11.5%"><col style="width:11.5%"></colgroup>
+<thead><tr><th>Categories</th><th>Project Code<small>(indication)</small></th><th>Indication description</th><th class="dev">Development</th><th colspan="3" class="com">Commercialize<div class="ss"><span>Non-GMP</span><span>GMP</span></div></th></tr></thead>
+<tbody><tr class="pr hl" data-k="dcb-301"><td class="cat" rowspan="2">Advanced<br>Biotechnology Material</td><td class="code"><button type="button" class="cbtn" aria-expanded="false"><b>DCB-301</b><small>(i-ahPLys™)</small><i class="pm">+</i></button></td><td class="ind">줄기세포 유래 혈소판 용해물<small>(iPSC-derived artificial human Platelet Lysates)</small></td><td class="barc" colspan="4"><div class="pbar"><i style="--w:66%"></i></div></td></tr>
+<tr class="dr" id="dcb-301"><td colspan="6"><div class="dbox"><div class="dtxt"><div class="dk"><b>DCB 301</b><span>첨단바이오소재로서의 인공혈소판 용해물</span></div><h4>i-ahPLys™, 인공혈소판 용해물: 세포 배양용 성장 촉진 소재</h4><p>세포치료제 제조에서 세포를 키우는 배양액에는 소태아혈청(FBS)이나 혈액 유래 혈소판 용해물(hPL)이 쓰입니다. DCB 301은 인공혈소판을 녹여 만든 용해물로 이 소재를 대체하는 것을 목표로 합니다.</p></div><div class="dimg"><img src="images/dcb301.png" alt="DCB 301 설명 그림"></div></div></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="pg alt">
+  <div class="memo">뉴스 = Wix 블로그(또는 CMS) 최신 3건 자동 노출 리피터.</div>
+  <div class="wrap">
+    <div class="rowhead"><div><div class="eyebrow rv">News / Notice</div><h2 class="h2 rv">듀셀의 새로운 소식</h2></div>
+    <a href="news.html" class="btn rv">전체보기 <span class="arr">→</span></a></div>
+    <div class="ncards"><a href="news.html" class="ncard rv"><div class="thumb" style="background-image:url(images/news1.jpg)"></div><div class="body"><div class="tag">NEWS</div><h3>듀셀, 상장 주관사 유진투자증권으로 선정… IPO 본격 착수</h3><p>내년 기술성평가 신청, 2028년 이후 코스닥 상장 목표. 인공혈소판 플랫폼 기반 사업화·치료제 개발 병행</p><time class="chk">2026.08</time></div></a><a href="news.html" class="ncard rv"><div class="thumb" style="background-image:url(images/news3.jpg)"></div><div class="body"><div class="tag">NEWS</div><h3>듀셀, 시리즈C 투자 유치 완료</h3><p>인공혈소판 대량생산 및 GMP 생산 체계 구축 가속화</p><time class="chk">2026.03</time></div></a><a href="news.html" class="ncard rv"><div class="thumb" style="background-image:url(images/news2.jpg)"></div><div class="body"><div class="tag">NEWS</div><h3>세계 최초 50L 규모 배양기에서 인공혈소판 생산 성공</h3><p>대량생산 공정 검증으로 상용화를 위한 기반 마련</p><time class="chk">2026.01</time></div></a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <img class="flogo" src="images/logo_w.png" alt="DewCell">
+        <p style="margin-top:22px">주식회사 듀셀 · 대표이사 이민우<br>사업자등록번호 <span class="chk">000-00-00000</span></p>
+      </div>
+      <div class="addr">
+        <div><h5>본사 · 연구소</h5><p>경기도 성남시 분당구 대왕판교로 660<br>유스페이스1 A동 307호<br>TEL 031-8023-9830 · FAX 031-8023-9831</p></div>
+        <div><h5>안양공장 (GMP)</h5><p>경기도 안양시 동안구 엘에스로116번길 118<br>안양2차 SKV1센터 831호<br>TEL 031-347-8023 · FAX 031-347-8022</p></div>
+      </div>
+      <div class="fr">
+        <div class="sns"><a href="#" class="chk" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.6 8.65 22 11.2 22 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21h-4z"/></svg></a><a href="#" class="chk" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.6c0-.85.2-1.3 1.5-1.3H17V2.2c-.3 0-1.3-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5v2H7.5V12H10v10h4V12h2.8l.4-3.5z"/></svg></a><a href="#" class="chk" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.8a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17 5.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 3.6c2.7 0 3 0 4.1.06 2.8.13 4.1 1.45 4.2 4.2.05 1.07.06 1.4.06 4.1s0 3-.06 4.1c-.13 2.75-1.4 4.07-4.2 4.2-1.07.05-1.4.06-4.1.06s-3 0-4.1-.06c-2.8-.13-4.07-1.46-4.2-4.2C3.6 15 3.6 14.7 3.6 12s0-3 .06-4.1C3.8 5.1 5.1 3.8 7.9 3.7 9 3.6 9.3 3.6 12 3.6zM12 2c-2.7 0-3.05 0-4.12.06C4.24 2.23 2.23 4.24 2.06 7.88 2 8.95 2 9.3 2 12s0 3.05.06 4.12c.17 3.64 2.18 5.65 5.82 5.82C8.95 22 9.3 22 12 22s3.05 0 4.12-.06c3.63-.17 5.66-2.18 5.82-5.82C22 15.05 22 14.7 22 12s0-3.05-.06-4.12c-.16-3.63-2.18-5.65-5.82-5.82C15.05 2 14.7 2 12 2z"/></svg></a></div>
+        <div class="flinks"><a href="mailto:info@dewcell.com">info@dewcell.com</a><a href="about-location.html">오시는 길</a><a href="about-company.html">회사 소개</a><a href="#">개인정보처리방침</a></div>
+      </div>
+    </div>
+    <div class="copy"><span>Copyright © <b>DewCell</b>. All Rights Reserved.</span><span>Family Site ▾</span></div>
+  </div>
+  <div class="memo">푸터(전 페이지 공통): SNS 버튼 = 아이콘 + 링크(새 창). 링크드인·페이스북·인스타 주소 수급 필요.</div>
+</footer>
+<button class="totop" id="totop" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="tools"><button id="tc" class="on">확인 필요 표시 ON</button><button id="tm">Wix 구현 메모 보기</button></div>
+<script>
+const hd=document.getElementById('hd'),tt=document.getElementById('totop'),sv=document.getElementById('sv');
+const svBg=sv&&sv.querySelector('.bg'),svIn=sv&&sv.querySelector('.wrap');
+const os=()=>{const y=scrollY;hd.classList.toggle('scrolled',y>40);tt.classList.toggle('show',y>200);
+  if(sv){const h=sv.offsetHeight,p=Math.min(y/h,1);svBg.style.opacity=1-p*.85;svBg.style.transform='scale('+(1+p*.08)+')';svIn.style.opacity=1-p*1.4;svIn.style.transform='translateY('+(p*-40)+'px)'}};
+addEventListener('scroll',os,{passive:true});os();
+tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const tc=document.getElementById('tc'),tm=document.getElementById('tm');
+tc.onclick=()=>{const c=document.body.classList.toggle('clean');tc.classList.toggle('on',!c);tc.textContent='확인 필요 표시 '+(c?'OFF':'ON')};
+tm.onclick=()=>{const m=document.body.classList.toggle('show-memo');tm.classList.toggle('on',m);tm.textContent='Wix 구현 메모 '+(m?'숨기기':'보기')};
+
+document.querySelectorAll('.pr .cbtn').forEach(b=>b.onclick=()=>{const tr=b.closest('tr'),d=document.getElementById(tr.dataset.k);const o=!d.classList.contains('open');d.classList.toggle('open',o);tr.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');pio.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('.pbar').forEach(el=>pio.observe(el));
+function openHash(){const h=location.hash.slice(1);const d=h&&document.getElementById(h);if(d&&d.classList.contains('dr')){const tr=document.querySelector('.pr[data-k="'+h+'"]');d.classList.add('open');tr.classList.add('open');setTimeout(()=>tr.scrollIntoView({behavior:'smooth',block:'center'}),200)}}
+addEventListener('hashchange',openHash);openHash();
+
+</script>
+</body>
+</html>

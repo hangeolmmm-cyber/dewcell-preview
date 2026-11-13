@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<style>.tools{display:none!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공지 | DewCell</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.bbs-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:56px}
+.cnt{font-size:15px;color:var(--sub)}.cnt b{color:var(--orange)}
+.srch{display:flex;gap:8px}
+.srch select,.srch input{height:46px;border:1px solid var(--line);border-radius:999px;padding:0 18px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.srch input{width:280px}
+.srch select:focus,.srch input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.srch button{height:46px;padding:0 26px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-weight:600;cursor:pointer}
+.srch button:hover{background:var(--orange)}
+.bbs{width:100%;border-collapse:collapse;margin-top:20px;border-top:2px solid var(--navy)}
+.bbs th{font-size:14px;color:var(--navy);padding:16px 10px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.bbs td{padding:20px 10px;border-bottom:1px solid var(--line);font-size:15.5px;text-align:center;color:var(--sub)}
+.bbs td.t{text-align:left;color:var(--ink)}
+.bbs tr:hover td.t a{color:var(--orange)}
+.bbs td.d{font-family:var(--en);font-size:14px}
+.bbs .no{font-family:var(--en)}
+.bbs .empty td{padding:60px 0;color:#9aa8b2}
+.pager{display:flex;justify-content:center;gap:6px;margin-top:40px}
+.pager a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--en);font-size:14px;color:var(--sub)}
+.pager a.on{background:var(--navy);color:#fff}
+.pager a:hover:not(.on){background:var(--bg2)}
+@media (max-width:960px){.srch{width:100%}.srch select{width:110px;flex:none}.srch input{flex:1;width:auto;min-width:0}.srch button{padding:0 18px}.bbs colgroup col:first-child,.bbs colgroup col:last-child{width:auto}.bbs td.d{width:96px}.bbs .no,.bbs th:first-child{display:none}.bbs td{padding:16px 6px;font-size:14.5px}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <div class="wrap hd">
+    <a href="dewcell_main_draft.html" class="logo" aria-label="DewCell 홈"><img class="lw" src="images/logo_w.png" alt="DewCell"><img class="lc" src="images/logo.png" alt="DewCell"></a>
+    <nav class="gnb"><div class=""><a href="about-company.html">회사소개</a><div class="sub"><a href="about-company.html" class="">기업소개</a><a href="about-executives.html" class="">경영진</a><a href="about-history.html" class="">연혁</a><a href="about-location.html" class="">오시는 길</a></div></div><div class=""><a href="platform-platelet.html">플랫폼기술</a><div class="sub"><a href="platform-platelet.html" class="">인공혈소판 대량생산</a><a href="platform-nk.html" class="">자가 NK세포 대량생산</a></div></div><div class=""><a href="pipeline.html">파이프라인</a><div class="sub"><a href="pipeline.html" class="">파이프라인</a><a href="pipeline.html#dcb-101" class="">DCB 101</a><a href="pipeline.html#dcb-103" class="">DCB 103</a><a href="pipeline.html#dcb-301" class="">DCB 301</a></div></div><div class="cur"><a href="news.html">NEWS/NOTICE</a><div class="sub"><a href="news.html" class="">뉴스</a><a href="notice.html" class="on">공지</a></div></div></nav>
+    <div class="lang">KR <span>/ EN</span></div>
+    <button class="burger" aria-label="메뉴">☰</button>
+  </div>
+  <div class="memo" style="top:96px">헤더: 스크롤 효과 '고정' + 기본 상태 투명 / 스크롤·마우스오버 시 흰 배경. 메뉴는 드롭다운(세로) 하위 메뉴. 공시정보는 페이지만 만들고 메뉴에서 숨김.</div>
+</header>
+<section class="sv" id="sv">
+  <div class="bg" style="background-image:url(images/sv_news.jpg)" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow">News / Notice</div>
+    <h1>NEWS/NOTICE</h1>
+    <div class="crumb"><span>HOME</span><i>›</i><span>NEWS/NOTICE</span><i>›</i><span>공지</span></div>
+  </div>
+  <div class="memo">서브 비주얼 스트립: 스크롤하면 위로 사라지며 흐려짐(Wix 배경 스크롤 효과 '페이드 아웃'). 배경 이미지는 섹션별로 교체 가능.</div>
+</section>
+<nav class="ltab"><div class="wrap"><a href="news.html" class="">뉴스</a><a href="notice.html" class="on">공지</a></div></nav>
+<section class="pg">
+  <div class="memo">공지 목록: 뉴스와 동일 구조(블로그 카테고리 “공지”). 공시정보 페이지는 만들어 두고 메뉴에서 숨김 처리.</div>
+  <div class="wrap">
+    <div class="head-c"><div class="eyebrow rv">Notice</div><h2 class="h2 rv">공지</h2></div>
+    <div class="bbs-top"><div class="cnt">전체 <b id="cnt">3</b>건</div>
+      <div class="srch"><select id="f" aria-label="검색 조건"><option value="t">제목</option><option value="tc">제목+내용</option></select><input id="q" type="search" placeholder="검색어를 입력하세요." aria-label="검색어"><button id="sb">검색</button></div></div>
+    <table class="bbs"><colgroup><col style="width:90px"><col><col style="width:150px"></colgroup>
+      <thead><tr><th>번호</th><th>제목</th><th>등록일</th></tr></thead>
+      <tbody><tr class="it" data-t="[공지] 홈페이지 리뉴얼 오픈 안내" data-c="홈페이지"><td class="no">3</td><td class="t"><a href="#" class=chk>[공지] 홈페이지 리뉴얼 오픈 안내</a></td><td class="d">2026.00.00</td></tr><tr class="it" data-t="[공지] 공지사항 예시 게시글입니다" data-c="예시"><td class="no">2</td><td class="t"><a href="#" class=chk>[공지] 공지사항 예시 게시글입니다</a></td><td class="d">2026.00.00</td></tr><tr class="it" data-t="[공지] 공지사항 예시 게시글입니다" data-c="예시"><td class="no">1</td><td class="t"><a href="#" class=chk>[공지] 공지사항 예시 게시글입니다</a></td><td class="d">2026.00.00</td></tr><tr class="empty" id="emp" hidden><td colspan="3">검색 결과가 없습니다.</td></tr></tbody></table>
+    <div class="pager"><a href="#">‹</a><a href="#" class="on">1</a><a href="#">2</a><a href="#">›</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <img class="flogo" src="images/logo_w.png" alt="DewCell">
+        <p style="margin-top:22px">주식회사 듀셀 · 대표이사 이민우<br>사업자등록번호 <span class="chk">000-00-00000</span></p>
+      </div>
+      <div class="addr">
+        <div><h5>본사 · 연구소</h5><p>경기도 성남시 분당구 대왕판교로 660<br>유스페이스1 A동 307호<br>TEL 031-8023-9830 · FAX 031-8023-9831</p></div>
+        <div><h5>안양공장 (GMP)</h5><p>경기도 안양시 동안구 엘에스로116번길 118<br>안양2차 SKV1센터 831호<br>TEL 031-347-8023 · FAX 031-347-8022</p></div>
+      </div>
+      <div class="fr">
+        <div class="sns"><a href="#" class="chk" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.6 8.65 22 11.2 22 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21h-4z"/></svg></a><a href="#" class="chk" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.6c0-.85.2-1.3 1.5-1.3H17V2.2c-.3 0-1.3-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5v2H7.5V12H10v10h4V12h2.8l.4-3.5z"/></svg></a><a href="#" class="chk" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.8a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17 5.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 3.6c2.7 0 3 0 4.1.06 2.8.13 4.1 1.45 4.2 4.2.05 1.07.06 1.4.06 4.1s0 3-.06 4.1c-.13 2.75-1.4 4.07-4.2 4.2-1.07.05-1.4.06-4.1.06s-3 0-4.1-.06c-2.8-.13-4.07-1.46-4.2-4.2C3.6 15 3.6 14.7 3.6 12s0-3 .06-4.1C3.8 5.1 5.1 3.8 7.9 3.7 9 3.6 9.3 3.6 12 3.6zM12 2c-2.7 0-3.05 0-4.12.06C4.24 2.23 2.23 4.24 2.06 7.88 2 8.95 2 9.3 2 12s0 3.05.06 4.12c.17 3.64 2.18 5.65 5.82 5.82C8.95 22 9.3 22 12 22s3.05 0 4.12-.06c3.63-.17 5.66-2.18 5.82-5.82C22 15.05 22 14.7 22 12s0-3.05-.06-4.12c-.16-3.63-2.18-5.65-5.82-5.82C15.05 2 14.7 2 12 2z"/></svg></a></div>
+        <div class="flinks"><a href="mailto:info@dewcell.com">info@dewcell.com</a><a href="about-location.html">오시는 길</a><a href="about-company.html">회사 소개</a><a href="#">개인정보처리방침</a></div>
+      </div>
+    </div>
+    <div class="copy"><span>Copyright © <b>DewCell</b>. All Rights Reserved.</span><span>Family Site ▾</span></div>
+  </div>
+  <div class="memo">푸터(전 페이지 공통): SNS 버튼 = 아이콘 + 링크(새 창). 링크드인·페이스북·인스타 주소 수급 필요.</div>
+</footer>
+<button class="totop" id="totop" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="tools"><button id="tc" class="on">확인 필요 표시 ON</button><button id="tm">Wix 구현 메모 보기</button></div>
+<script>
+const hd=document.getElementById('hd'),tt=document.getElementById('totop'),sv=document.getElementById('sv');
+const svBg=sv&&sv.querySelector('.bg'),svIn=sv&&sv.querySelector('.wrap');
+const os=()=>{const y=scrollY;hd.classList.toggle('scrolled',y>40);tt.classList.toggle('show',y>200);
+  if(sv){const h=sv.offsetHeight,p=Math.min(y/h,1);svBg.style.opacity=1-p*.85;svBg.style.transform='scale('+(1+p*.08)+')';svIn.style.opacity=1-p*1.4;svIn.style.transform='translateY('+(p*-40)+'px)'}};
+addEventListener('scroll',os,{passive:true});os();
+tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const tc=document.getElementById('tc'),tm=document.getElementById('tm');
+tc.onclick=()=>{const c=document.body.classList.toggle('clean');tc.classList.toggle('on',!c);tc.textContent='확인 필요 표시 '+(c?'OFF':'ON')};
+tm.onclick=()=>{const m=document.body.classList.toggle('show-memo');tm.classList.toggle('on',m);tm.textContent='Wix 구현 메모 '+(m?'숨기기':'보기')};
+
+const rows=[...document.querySelectorAll('.bbs tbody tr.it')],cnt=document.getElementById('cnt'),emp=document.getElementById('emp');
+function run(){const q=document.getElementById('q').value.trim().toLowerCase(),f=document.getElementById('f').value;let n=0;
+ rows.forEach(r=>{const s=(f==='t'?r.dataset.t:r.dataset.t+' '+r.dataset.c).toLowerCase();const ok=!q||s.includes(q);r.hidden=!ok;if(ok)n++});
+ cnt.textContent=n;emp.hidden=n>0}
+document.getElementById('sb').onclick=run;document.getElementById('q').onkeydown=e=>{if(e.key==='Enter')run()};
+
+</script>
+</body>
+</html>
