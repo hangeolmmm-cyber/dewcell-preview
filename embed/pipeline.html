@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>DewCell Pipeline</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2c47;--blue:#1e6fa8;--blue-l:#e9f3fa;--ink:#1b2a36;--sub:#5b6b78;--line:#e1e8ee;--bg2:#f3f7fa;--orange:#f39800;--en:'Outfit','Pretendard',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{font-family:'Pretendard',-apple-system,sans-serif;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
+img{max-width:100%;display:block}
+button{font:inherit}
+.ptw{overflow-x:auto;margin-top:40px}
+.pt{width:100%;min-width:900px;border-collapse:collapse;font-size:14px}
+.pt thead th{color:var(--orange);font-weight:600;font-size:14.5px;padding:16px 10px;border-top:2px solid var(--orange);border-bottom:1px solid #f6c983;text-align:center;font-family:var(--en);vertical-align:middle}
+.pt thead th small{display:block;font-size:12px;opacity:.8}
+.pt thead th.com .ss{display:flex;justify-content:space-around;font-size:12px;margin-top:6px;padding-top:6px;border-top:1px solid #f6c983}
+.pt td{padding:14px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.pt td.cat{font-weight:600;color:var(--navy);font-size:13px;line-height:1.4;background:#fff;border-right:1px solid var(--line)}
+.pt td.ind{font-size:13.5px;color:var(--ink);line-height:1.45}
+.pt td.ind small{display:block;color:var(--sub);font-size:12px}
+.cbtn{background:none;border:0;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border-radius:0;position:relative;color:var(--navy);transition:.2s}
+.cbtn b{font-family:var(--en);font-size:15px}
+.cbtn small{font-size:12px;color:var(--sub)}
+.cbtn .pm{font-style:normal;position:absolute;right:-14px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:0;background:var(--blue-l);color:var(--blue);font-size:14px;line-height:20px;font-weight:700;transition:.2s}
+.pr.hl td.code{background:#fff8ec}
+.pr.hl .cbtn small{color:var(--orange)}
+.pr:hover td:not(.cat){background:var(--bg2)}
+.pr.open td:not(.cat){background:var(--blue-l)}
+.pr.open .pm{background:var(--orange);color:#fff;transform:translateY(-50%) rotate(45deg)}
+.pbar{height:30px;background:#eef1f4;position:relative;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+.pbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ffb726,#f39800);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);width:0;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.in .pbar i,.pbar.go i{width:var(--w)}
+.dr td{padding:0;background:#fbfdff;text-align:left;border-bottom:0}
+.dr .dbox{display:none}
+.dr.open .dbox{display:grid}
+.dr.open td{border-bottom:1px solid var(--line)}
+.dbox{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;padding:36px 36px 40px;align-items:center;border-left:3px solid var(--orange)}
+.dtxt .dk{display:flex;align-items:baseline;gap:12px}
+.dtxt .dk b{font-family:var(--en);font-size:28px;color:var(--navy)}
+.dtxt .dk span{font-size:16px;color:var(--sub)}
+.dtxt h4{font-size:17px;color:var(--blue);margin-top:14px;line-height:1.5}
+.dtxt p{font-size:15px;color:var(--ink);margin-top:12px;line-height:1.75}
+.dtxt p.tgt{background:#fff;border:1px solid var(--line);border-radius:0;padding:14px 16px;font-size:14px;color:var(--sub)}
+.dtxt p.tgt b{display:block;color:var(--navy);margin-bottom:4px}
+.dtxt .empty{color:#9aa8b2;display:inline-block;padding:4px}
+.dimg{background:#fff;border:1px solid var(--line);border-radius:0;padding:16px}
+.dimg img{width:100%;height:auto;border-radius:0}
+@media (max-width:960px){.dbox{grid-template-columns:1fr;padding:24px}}
+.ptw:first-child{margin-top:0}
+.cbtn.nod{cursor:default}
+.dbox{min-height:400px}
+.dtxt h4{font-size:19px;line-height:1.45;color:var(--navy);margin:14px 0 12px}
+.dtxt p{font-size:15px;color:var(--ink);line-height:1.75}
+.dtxt p.tgt{margin-top:14px}
+@media (max-width:960px){.dbox{min-height:0}}
+</style></head><body>
+<div class="ptw"><table class="pt"><colgroup><col style="width:15%"><col style="width:13%"><col style="width:26%"><col style="width:11.5%"><col style="width:11.5%"><col style="width:11.5%"><col style="width:11.5%"></colgroup>
+<thead><tr><th>Categories</th><th>Project Code<small>(indication)</small></th><th>Indication description</th><th>Discovery</th><th>Pre-clinical</th><th>IND</th><th>Clinical</th></tr></thead>
+<tbody><tr class="pr hl" data-k="dcb-101"><td class="cat" rowspan="2">Regenerative medicine<br>and Blood transfusion</td><td class="code"><button type="button" class="cbtn" aria-expanded="false"><b>DCB-101</b><small>(en-aPLT™)</small><i class="pm">+</i></button></td><td class="ind">응급 수혈 환자를 위한 인공 혈소판<small>(engineered artificial platelet)</small></td><td class="barc" colspan="4"><div class="pbar"><i style="--w:44%"></i></div></td></tr>
+<tr class="dr" id="dcb-101"><td colspan="6"><div class="dbox"><div class="dtxt"><div class="dk"><b>DCB 101</b><span>수혈용 인공 혈소판</span></div><h4>en-aPLT™ (engineered artificial Platelet), 줄기세포 유래 수혈용 인공혈소판</h4><p>혈소판 수혈은 이미 생긴 출혈을 멈추는 <b>지혈</b>과, 출혈이 예상될 때 막는 <b>예방</b> 두 가지 목적으로 쓰입니다. DCB 101은 줄기세포에서 대량 생산한 인공혈소판으로 이 수요에 대응하는 수혈용 치료제입니다.</p><p class="tgt"><b>출혈 예방 수혈 대상</b>백혈병, 재생불량성 빈혈, 혈소판 기능 이상증, 특발혈소판감소자색반병(ITP), 신생아 동종면역성 혈소판감소증(NAIT) 등</p></div><div class="dimg"><img src="../images/dcb101.png" alt="DCB 101 설명 그림"></div></div></td></tr><tr class="pr" data-k="dcb-102"><td class="cat" rowspan="5">Pharmaceutical<br>Products</td><td class="code"><span class="cbtn nod"><b>DCB-102</b><small>(CITP)</small></span></td><td class="ind">항암치료에 의해 발생하는 혈소판 감소증 치료<small>(Chemotherapy-induced Thrombocytopenia)</small></td><td class="barc" colspan="4"><div class="pbar"><i style="--w:25%"></i></div></td></tr>
+<tr class="pr hl" data-k="dcb-103"><td class="code"><button type="button" class="cbtn" aria-expanded="false"><b>DCB-103</b><small>(i-aPLP™)</small><i class="pm">+</i></button></td><td class="ind">재생 의약 타겟 혈소판 풍부 혈장<small>(iPSC-derived artificial Platelet-Like Particle)</small></td><td class="barc" colspan="4"><div class="pbar"><i style="--w:44%"></i></div></td></tr>
+<tr class="dr" id="dcb-103"><td colspan="6"><div class="dbox"><div class="dtxt"><div class="dk"><b>DCB 103</b><span>치료용 인공 혈소판</span></div><h4>i-aPLP™ (iPSC-derived artificial Platelet-Like Particle), 유도만능줄기세포 분화 유래 인공혈소판유사체</h4><p>혈소판은 활성화되면 성장인자를 방출해 조직 재생을 돕습니다. DCB 103은 이 성질을 이용해 근골격계 손상, 만성 상처, 모발, 치과 등 조직 재생 분야에 적용하는 것을 목표로 하며, <b>첫 적응증은 골관절염</b>입니다.</p></div><div class="dimg"><img src="../images/dcb103.png" alt="DCB 103 설명 그림"></div></div></td></tr><tr class="pr" data-k="dcb-104"><td class="code"><span class="cbtn nod"><b>DCB-104</b><small>(DITP)</small></span></td><td class="ind">복합질환(간병변, 신장질환)의 치료 약물에 의해 발생하는 혈소판 감소증 치료<small>(Drug-induced Thrombocytopenia)</small></td><td class="barc" colspan="4"><div class="pbar"><i style="--w:25%"></i></div></td></tr>
+<tr class="pr" data-k="dcb-105"><td class="code"><span class="cbtn nod"><b>DCB-105</b><small>(Inherited-TP)</small></span></td><td class="ind">유전적 요인에 의한 혈소판 기능 결핍으로 인한 혈소판 감소증 치료<small>(Inherited Thrombocytopenia)</small></td><td class="barc" colspan="4"><div class="pbar"><i style="--w:25%"></i></div></td></tr>
+<tr class="pr" data-k="dcb-401"><td class="cat">Beauty &amp; Esthetic</td><td class="code"><span class="cbtn nod"><b>DCB-401</b><small>(MKP)</small></span></td><td class="ind">MKP 배양액</td><td class="barc" colspan="4"><div class="pbar"><i style="--w:12%"></i></div></td></tr>
+</tbody></table></div><div class="ptw"><table class="pt"><colgroup><col style="width:15%"><col style="width:13%"><col style="width:26%"><col style="width:11.5%"><col style="width:11.5%"><col style="width:11.5%"><col style="width:11.5%"></colgroup>
+<thead><tr><th>Categories</th><th>Project Code<small>(indication)</small></th><th>Indication description</th><th class="dev">Development</th><th colspan="3" class="com">Commercialize<div class="ss"><span>Non-GMP</span><span>GMP</span></div></th></tr></thead>
+<tbody><tr class="pr hl" data-k="dcb-301"><td class="cat" rowspan="2">Advanced<br>Biotechnology Material</td><td class="code"><button type="button" class="cbtn" aria-expanded="false"><b>DCB-301</b><small>(i-ahPLys™)</small><i class="pm">+</i></button></td><td class="ind">줄기세포 유래 혈소판 용해물<small>(iPSC-derived artificial human Platelet Lysates)</small></td><td class="barc" colspan="4"><div class="pbar"><i style="--w:66%"></i></div></td></tr>
+<tr class="dr" id="dcb-301"><td colspan="6"><div class="dbox"><div class="dtxt"><div class="dk"><b>DCB 301</b><span>첨단바이오소재로서의 인공혈소판 용해물</span></div><h4>i-ahPLys™, 인공혈소판 용해물: 세포 배양용 성장 촉진 소재</h4><p>세포치료제 제조에서 세포를 키우는 배양액에는 소태아혈청(FBS)이나 혈액 유래 혈소판 용해물(hPL)이 쓰입니다. DCB 301은 인공혈소판을 녹여 만든 용해물로 이 소재를 대체하는 것을 목표로 합니다.</p></div><div class="dimg"><img src="../images/dcb301.png" alt="DCB 301 설명 그림"></div></div></td></tr></tbody></table></div>
+<script>
+const rows=[...document.querySelectorAll('.pr .cbtn:not(.nod)')];
+function setOpen(k){document.querySelectorAll('.dr').forEach(d=>{const o=d.id===k;d.classList.toggle('open',o);const tr=document.querySelector('.pr[data-k="'+d.id+'"]');tr.classList.toggle('open',o);const b=tr.querySelector('.cbtn');b.setAttribute('aria-expanded',o)})}
+rows.forEach(b=>b.onclick=()=>{const k=b.closest('tr').dataset.k;setOpen(k)});
+setOpen('dcb-101');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('.pbar').forEach(el=>io.observe(el));
+</script>
+</body></html>
