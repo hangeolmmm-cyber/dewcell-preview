@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>DewCell 메인 배경 영상 (1920×1080, 20초 반복) — 큰 혈소판은 별도 이미지</title>
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fcf5ec}
+#s{position:relative;width:1920px;height:1080px;background:radial-gradient(ellipse 55% 75% at 74% 50%,#fde7cf 0%,#fcf5ec 62%)}
+#s img{position:absolute;will-change:transform}
+.halo{position:absolute;left:calc(64% - 330px);top:calc(50% - 330px);width:660px;height:660px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,236,.95) 40%,rgba(240,137,30,.10) 60%,transparent 70%);box-shadow:inset 0 0 0 1px rgba(240,137,30,.2)}
+</style></head><body>
+<div id="s"></div>
+<script>
+// 결정적(시간 t 기준) 애니메이션 — 20초마다 처음과 똑같이 돌아와 끊김 없이 반복
+const P=20, W=1920, H=1080, S=document.getElementById('s');
+const parts=[
+ // src, size, y, 한 바퀴 시간(P의 약수 배), 위상, 블러, 투명도, 앞/뒤
+ ['images/rbc_soft.webp',190,150,20,0.10,1,.8,0],['images/rbc_soft.webp',110,820,20,0.55,3,.5,0],['images/rbc_soft.webp',260,640,10,0.30,0,.9,0],
+ ['images/rbc_soft.webp',90,330,20,0.80,4,.45,0],['images/rbc_soft.webp',150,960,10,0.75,1,.75,0],['images/rbc_soft.webp',70,60,20,0.35,4,.4,0],
+ ['images/rbc_soft.webp',220,420,10,0.95,0,.85,1],['images/rbc_soft.webp',130,240,10,0.55,2,.6,0],
+ ['images/platelet_hero.webp',70,250,20,0.25,1,.8,0],['images/platelet_hero.webp',50,700,20,0.65,3,.55,0],['images/platelet_hero.webp',90,880,10,0.15,0,.9,1],
+ ['images/platelet_hero.webp',40,520,20,0.90,4,.45,0],['images/platelet_hero.webp',60,40,10,0.45,2,.65,0]
+];
+const els=parts.map(([src,w,y,per,ph,bl,op,front])=>{const i=document.createElement('img');i.src=src;i.style.width=w+'px';i.style.top=y+'px';i.style.filter=`blur(${bl}px)`;i.style.opacity=op;i.style.zIndex=front?3:1;S.appendChild(i);return {i,w,per,ph}});
+
+function render(t){
+  els.forEach(({i,w,per,ph})=>{const u=((t/per+ph)%1+1)%1; const x=-w-80+u*(W+w+160); i.style.transform=`translateX(${x}px) rotate(${u*360}deg)`});
+}
+window.render=render;
+let t0=performance.now();(function loop(){if(!window.__rec)render(((performance.now()-t0)/1000)%P);requestAnimationFrame(loop)})();
+</script></body></html>
