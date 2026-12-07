@@ -86,6 +86,10 @@
     document.querySelectorAll('.mile').forEach(m => {
       bind(m, gsap.timeline().fromTo(m, { '--p': 0 }, { '--p': 1, duration: 1.6, ease: 'power2.inOut', immediateRender: false }), 'top 80%');
     });
+    // 메인 Vision 이미지: 스크롤 따라 살짝 움직임
+    document.querySelectorAll('.hvbg img').forEach(im => {
+      gsap.fromTo(im, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: im.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
   }
 
   // ---- 파이프라인 + 펼침 (DCB 101 · 103 · 301 만) ----

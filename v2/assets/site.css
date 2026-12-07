@@ -611,3 +611,43 @@ section[id]{scroll-margin-top:var(--hd)}
   .bbs td.n{display:none}
   .bbs td.d{text-align:left;margin-top:6px}
 }
+
+/* ===== 메인 Vision: 연구원 이미지 배경 (History 대체) ===== */
+.hvis{position:relative;overflow:hidden;background:var(--bg)}
+.hvbg{position:absolute;inset:0;z-index:0}
+.hvbg img{position:absolute;right:0;top:-8%;width:72%;height:116%;object-fit:cover;object-position:60% 40%;will-change:transform}
+.hvbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 28%,rgba(252,245,236,.92) 40%,rgba(252,245,236,.35) 62%,rgba(252,245,236,0) 80%),linear-gradient(0deg,rgba(201,101,10,.10),rgba(201,101,10,0) 45%)}
+.hvis>.wrap{position:relative;z-index:1}
+.hvtx{max-width:620px}
+.hvals{list-style:none;display:grid;gap:0;margin:40px 0 44px;border-top:1px solid var(--line)}
+.hvals li{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.hvals b{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.hvals b small{display:block;font-size:16px;font-weight:600;color:var(--amber-d);margin-top:4px}
+.hvals p{font-size:17px;line-height:1.6;color:var(--soft)}
+@media (max-width:1024px){
+ .hvis{padding-top:0!important}
+ .hvbg{position:relative;inset:auto;height:72vw;max-height:520px;overflow:hidden}
+ .hvbg img{width:100%;top:-6%;height:112%;object-position:68% 18%}
+ .hvbg::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(252,245,236,0) 45%)}
+ .hvis{display:block}
+ .hvis>.wrap{margin-top:-8px}
+ .hvtx{max-width:none}
+}
+@media (max-width:767px){
+ .hvals li{grid-template-columns:1fr;gap:6px;padding:18px 0}
+ .hvals b{font-size:20px}
+ .hvals b small{display:inline;margin:0 0 0 8px}
+ .hvals p{font-size:16px}
+}
+/* Scale-up 수치: 사진 섹션 안에서는 세로 목록 */
+.hvis .stats{grid-template-columns:1fr;margin:40px 0 44px;border-top:1px solid var(--line)}
+.hvis .stat{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.hvis .stat+.stat{padding-left:0;border-left:0;margin-top:0;border-top:0}
+.hvis .stat .v{font-size:clamp(44px, calc(44px + 16 * (100vw - 1024px) / 896), 60px)}
+.hvis .stat p{margin-top:0}
+@media (max-width:767px){
+ .hvis .stat{grid-template-columns:1fr;gap:8px;padding:22px 0}
+ .hvis .stat+.stat{margin-top:0}
+ .hvis .stat .v{font-size:44px}
+ .hvis .stat p{font-size:16px}
+}
