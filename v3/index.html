@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Home | DewCell 시안 v3 (실사)</title>
+<link rel="preload" href="https://static.wixstatic.com/media/5ebb5f_936d168da66a433889fbdb52a438ad74~mv2.jpg/v1/fit/w_2000,h_2000,q_80,enc_auto/hero.jpg" as="image">
+<style>
+@font-face{font-family:"Pretendard";src:url("../v2/fonts/PretendardVariable.woff2") format("woff2-variations");font-weight:45 920;font-display:swap}
+:root{
+  --ink:#16110E;--ink2:#2A211B;--paper:#F7F2EC;--paper2:#EFE6DC;--line:#E2D6C8;
+  --soft:#6E5B4E;--amber:#F0891E;--amber-d:#C9650A;--amber-l:#F6A54A;
+  --wrap:1320px;--pad:clamp(20px,4.4vw,60px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--paper);word-break:keep-all;-webkit-font-smoothing:antialiased;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-d)}
+.kick::before{content:"";width:22px;height:2px;background:currentColor}
+.dark .kick{color:var(--amber-l)}
+.h2{font-size:clamp(30px,3.6vw,52px);line-height:1.2;letter-spacing:-.035em;font-weight:700;margin-top:18px}
+.h2 em{font-style:normal;color:var(--amber-d)}
+.dark .h2 em{color:var(--amber-l)}
+.lead{font-size:clamp(16px,1.25vw,18px);color:var(--soft);margin-top:20px;max-width:560px}
+.dark .lead{color:#CDB9A6}
+.nw{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 28px;border-radius:999px;font-size:16px;font-weight:600;transition:background .3s,color .3s,border-color .3s}
+.btn i{font-style:normal;transition:transform .3s var(--ease)}
+.btn:hover i{transform:translateX(4px)}
+.btn.fill{background:var(--amber);color:#fff}
+.btn.fill:hover{background:var(--amber-d)}
+.btn.ghost{border:1px solid rgba(255,255,255,.55);color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--ink)}
+.btn.line{border:1px solid var(--ink);color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.sec{padding:clamp(88px,10vw,150px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,64px)}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:88px;max-width:none}
+.hd .logo img{height:40px;width:auto}
+.hd .logo .on{display:none}
+.gnb{display:flex;gap:clamp(24px,3vw,52px)}
+.gnb a{font-size:15px;font-weight:600;letter-spacing:.04em;color:#fff;transition:color .3s;position:relative;padding:8px 0}
+.gnb a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.gnb a:hover::after{transform:scaleX(1)}
+.hd.solid{background:rgba(247,242,236,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.hd.solid .gnb a{color:var(--ink)}
+.hd.solid .logo .off{display:none}.hd.solid .logo .on{display:block}
+.hbg{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;flex-direction:column;justify-content:center;gap:6px;align-items:flex-end}
+.hbg i{display:block;width:26px;height:2px;background:#fff;transition:background .3s}
+.hd.solid .hbg i{background:var(--ink)}
+.mnav{position:fixed;inset:0;z-index:60;background:var(--ink);color:#fff;padding:110px var(--pad) 40px;display:flex;flex-direction:column;gap:6px}
+.mnav[hidden]{display:none}
+.mnav a{font-size:26px;font-weight:700;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.mnav .x{position:absolute;top:24px;right:var(--pad);font-size:34px;background:none;border:0;color:#fff;cursor:pointer;line-height:1}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ink)}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(1.06);animation:kb 14s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:
+ linear-gradient(90deg,rgba(18,13,10,.86) 0%,rgba(18,13,10,.62) 38%,rgba(18,13,10,.12) 70%,rgba(18,13,10,0) 100%),
+ linear-gradient(0deg,rgba(18,13,10,.75) 0%,rgba(18,13,10,0) 42%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,7vh,88px);padding-top:140px}
+.hero .hk{font-size:clamp(13px,1vw,15px);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-l)}
+.hero h1{font-size:clamp(40px,6.2vw,92px);line-height:1.1;letter-spacing:-.045em;font-weight:700;margin-top:22px}
+.hero .sub{font-size:clamp(17px,1.5vw,21px);color:#E9DCCF;margin-top:24px}
+.hero .cta{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.hero .meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:clamp(56px,9vh,110px);padding-top:22px;border-top:1px solid rgba(255,255,255,.22);font-size:13px;letter-spacing:.08em;color:#CDB9A6;gap:20px}
+.hero .meta b{color:#fff;font-weight:600}
+
+/* about */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.about .ph{border-radius:24px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.about .ph img{width:100%;height:100%;object-fit:cover}
+.about .ph figcaption{position:absolute;left:24px;bottom:22px;color:#fff;font-size:13px;letter-spacing:.1em;opacity:.85}
+.eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;margin-top:44px;padding-top:30px;border-top:1px solid var(--line);gap:8px}
+.eq b{display:block;font-size:clamp(22px,2vw,28px);letter-spacing:-.03em}
+.eq span{font-size:14px;color:var(--soft);line-height:1.5;display:block;margin-top:6px}
+.eq .op{font-size:26px;color:var(--amber);font-weight:500;padding:2px 6px 0;line-height:1.2}
+.eq .last b{color:var(--amber-d)}
+
+/* platform */
+.pf{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+.step{display:flex;flex-direction:column}
+.step .im{border-radius:20px;overflow:hidden;aspect-ratio:4/3}
+.step .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.step:hover .im img{transform:scale(1.05)}
+.step .no{font-size:15px;font-weight:700;color:var(--amber-d);margin-top:26px;letter-spacing:.04em}
+.step h3{font-size:clamp(20px,1.6vw,24px);letter-spacing:-.03em;margin-top:8px}
+.step p{color:var(--soft);margin-top:10px;font-size:16px}
+
+/* scale-up */
+.scale{position:relative;color:#fff;overflow:hidden;background:var(--ink)}
+.scale .bg{position:absolute;inset:0}
+.scale .bg img{width:100%;height:100%;object-fit:cover}
+.scale::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,13,10,.55),rgba(18,13,10,.82))}
+.scale .wrap{position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(48px,6vw,80px);border-top:1px solid rgba(255,255,255,.25)}
+.stat{padding:30px 28px 0 0}
+.stat+.stat{padding-left:28px;border-left:1px solid rgba(255,255,255,.18)}
+.stat .v{font-size:clamp(48px,5.6vw,84px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.stat .u{font-size:clamp(18px,1.6vw,24px);font-weight:600;color:var(--amber-l);margin-left:6px;letter-spacing:-.01em}
+.stat p{margin-top:14px;color:#DCCBBB;font-size:16px}
+.scale .btn{margin-top:56px}
+
+/* pipeline */
+.pipe{background:var(--ink);color:#fff}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pcard{display:flex;flex-direction:column;background:var(--ink2);border:1px solid rgba(255,255,255,.08);border-radius:22px;overflow:hidden;transition:border-color .35s,transform .35s var(--ease)}
+.pcard:hover{border-color:rgba(246,165,74,.55);transform:translateY(-6px)}
+.pcard .im{aspect-ratio:16/11;overflow:hidden}
+.pcard .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pcard:hover .im img{transform:scale(1.05)}
+.pcard .tx{display:flex;flex-direction:column;flex:1;padding:28px 30px 32px}
+.pcard .code{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.pcard .code b{color:var(--amber-l);letter-spacing:.02em}
+.pcard .code span{color:#BFA58F}
+.pcard h3{font-size:clamp(20px,1.6vw,23px);letter-spacing:-.03em;margin-top:10px;line-height:1.35}
+.pcard p{color:#D9C3AE;margin-top:10px;font-size:16px;flex:1}
+.stage{margin-top:30px}
+.bar{height:6px;border-radius:6px;background:rgba(255,250,244,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--amber-d),var(--amber-l));border-radius:6px}
+.ticks{display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:#BFA58F;gap:8px}
+
+/* gmp band */
+.gmp{position:relative;color:#fff;background:var(--ink);overflow:hidden}
+.gmp .bg{position:absolute;inset:0}
+.gmp .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.gmp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,13,10,.85) 0%,rgba(18,13,10,.55) 50%,rgba(18,13,10,.15) 100%)}
+.gmp .wrap{position:relative;z-index:2;padding-top:clamp(96px,11vw,160px);padding-bottom:clamp(96px,11vw,160px)}
+.gmp .facts{display:flex;gap:clamp(28px,4vw,64px);margin-top:44px;flex-wrap:wrap}
+.gmp .facts div{border-left:2px solid var(--amber);padding-left:18px}
+.gmp .facts b{display:block;font-size:clamp(22px,2vw,28px);letter-spacing:-.03em}
+.gmp .facts span{font-size:14px;color:#DCCBBB}
+
+/* news */
+.ncards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ncard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 28px 30px;min-height:280px;transition:transform .35s var(--ease),box-shadow .35s}
+.ncard:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(22,17,14,.08)}
+.ncard .top{display:flex;justify-content:space-between;font-size:14px;color:var(--amber-d);font-weight:600}
+.ncard h3{font-size:18px;line-height:1.45;letter-spacing:-.025em;margin-top:16px}
+.ncard p{color:var(--soft);font-size:15px;margin-top:12px;flex:1}
+.ncard .go{margin-top:24px;font-size:15px;font-weight:600;color:var(--amber-d)}
+
+/* locations */
+.loc{background:var(--paper2)}
+.locs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.lc{background:#fff;border-radius:22px;padding:clamp(28px,3vw,44px);border:1px solid var(--line)}
+.lc .tg{font-size:14px;font-weight:600;color:var(--amber-d)}
+.lc h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;margin-top:8px}
+.lc dl{display:grid;grid-template-columns:72px 1fr;gap:10px 12px;margin-top:22px;font-size:16px}
+.lc dt{color:var(--soft)}
+.lc .btn{margin-top:28px;height:48px}
+
+/* footer */
+.ft{background:var(--ink);color:#CDB9A6;padding:72px 0 40px;font-size:14px}
+.ft .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+.ft img{height:38px;width:auto;margin-bottom:22px}
+.ft h4{color:#fff;font-size:15px;margin-bottom:14px}
+.ft p{line-height:1.9}
+.ft .bt{display:flex;justify-content:space-between;align-items:center;margin-top:56px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12);gap:16px;flex-wrap:wrap}
+.sns{display:flex;gap:10px}
+.sns a{width:40px;height:40px;border:1px solid rgba(255,255,255,.25);border-radius:50%;display:grid;place-items:center;transition:background .3s}
+.sns a:hover{background:rgba(255,255,255,.12)}
+.sns svg{width:16px;height:16px;fill:#fff}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .bg img{animation:none;transform:none}}
+
+/* tablet */
+@media (max-width:1100px){
+  .ncards{grid-template-columns:1fr 1fr}
+  .steps{gap:18px}
+  .pcards{gap:18px}
+  .pcard .tx{padding:24px 22px 26px}
+}
+/* mobile */
+@media (max-width:820px){
+  .gnb{display:none}.hbg{display:flex}
+  .hd .wrap{height:68px}.hd .logo img{height:32px}
+  .hero{min-height:92svh}
+  .hero .bg img{object-position:72% 50%}
+  .hero::before{background:linear-gradient(0deg,rgba(18,13,10,.9) 0%,rgba(18,13,10,.55) 55%,rgba(18,13,10,.25) 100%)}
+  .hero .meta{flex-direction:column;align-items:flex-start;gap:6px}
+  .btn{height:50px;padding:0 22px;font-size:15px}
+  .about{grid-template-columns:1fr}
+  .about .ph{aspect-ratio:4/3}
+  .steps,.pcards,.locs{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .stat,.stat+.stat{padding:24px 0;border-left:0;border-bottom:1px solid rgba(255,255,255,.16)}
+  .ncards{grid-template-columns:1fr}
+  .ncard{min-height:0}
+  .ft .cols{grid-template-columns:1fr;gap:30px}
+  .mbr{display:block}
+  .eq{gap:4px}.eq span{font-size:13px}.eq .op{padding:0 2px}
+  .lc dl{grid-template-columns:58px 1fr;font-size:15px}
+  .gmp .facts{gap:22px 28px}
+}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a href="./" class="logo" aria-label="DewCell 홈"><img class="off" src="../v2/images/logo_w.png" alt="DewCell"><img class="on" src="../v2/images/logo.png" alt="DewCell"></a>
+    <nav class="gnb" aria-label="주 메뉴">
+      <a href="../v2/about-company.html">ABOUT US</a>
+      <a href="../v2/platform.html">PLATFORM</a>
+      <a href="../v2/pipeline.html">PIPELINE</a>
+      <a href="../v2/news.html">NEWS/NOTICE</a>
+      <a href="../v2/about-contact.html">CONTACT US</a>
+    </nav>
+    <button type="button" class="hbg" aria-label="메뉴 열기" aria-controls="mnav" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<div class="mnav" id="mnav" hidden>
+  <button type="button" class="x" aria-label="메뉴 닫기">×</button>
+  <a href="../v2/about-company.html">ABOUT US</a>
+  <a href="../v2/platform.html">PLATFORM</a>
+  <a href="../v2/pipeline.html">PIPELINE</a>
+  <a href="../v2/news.html">NEWS/NOTICE</a>
+  <a href="../v2/about-contact.html">CONTACT US</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="bg" aria-hidden="true"><img src="https://static.wixstatic.com/media/5ebb5f_936d168da66a433889fbdb52a438ad74~mv2.jpg/v1/fit/w_2000,h_2000,q_80,enc_auto/hero.jpg" alt=""></div>
+  <div class="wrap">
+    <p class="hk">Revolutionizing Healthcare with Platelet Technology</p>
+    <h1>헌혈에 기대지 않는<br>혈소판을 만듭니다</h1>
+    <p class="sub">줄기세포 유래 인공혈소판 <span class="mbr">대량생산 플랫폼, <span class="nw">en-aPLT™</span></span></p>
+    <div class="cta">
+      <a href="../v2/platform.html" class="btn fill">플랫폼 보기 <i>→</i></a>
+      <a href="../v2/pipeline.html" class="btn ghost">파이프라인 <i>→</i></a>
+    </div>
+    <div class="meta">
+      <span><b>DewCell</b> · For Everyone Who Needs It</span>
+      <span>SCROLL ↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec">
+  <div class="wrap about">
+    <figure class="ph rv"><img src="https://static.wixstatic.com/media/5ebb5f_23dd729a8b03429e903967104a2b60df~mv2.jpg/v1/fit/w_1400,h_1400,q_80,enc_auto/about.jpg" alt="현미경으로 세포를 관찰하는 연구원" loading="lazy"></figure>
+    <div>
+      <div class="kick rv">About us</div>
+      <h2 class="h2 rv">물의 최소 단위 이슬(Dew)<br>생명의 최소 단위 세포(Cell)</h2>
+      <p class="lead rv">이슬이 모여 강과 바다를 이루듯, 듀셀 임직원들의 작은 아이디어와 노력이 모여 환자와 환자 가족들의 삶에 큰 변화를 만듭니다.</p>
+      <div class="eq rv">
+        <div><b>Dew</b><span>이슬 ·<br>물의 최소 단위</span></div>
+        <span class="op">+</span>
+        <div><b>Cell</b><span>세포 ·<br>생명의 최소 단위</span></div>
+        <span class="op">=</span>
+        <div class="last"><b>DewCell</b><span>For everyone<br>who needs it</span></div>
+      </div>
+      <a href="../v2/about-company.html" class="btn line rv" style="margin-top:40px">회사소개 <i>→</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM -->
+<section class="sec pf">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kick rv">en-aPLT™ platform</div>
+        <h2 class="h2 rv">줄기세포로 혈소판을 만드는<br><em>en-aPLT™ 플랫폼</em></h2>
+        <p class="lead rv">줄기세포 유래 인공혈소판 대량생산 플랫폼 <span class="nw">en-aPLT™</span> <span class="nw">(engineered artificial Platelet)</span></p>
+      </div>
+      <a href="../v2/platform.html" class="btn line rv">인공혈소판 대량생산 <i>→</i></a>
+    </div>
+    <div class="steps">
+      <article class="step rv"><div class="im"><img src="https://static.wixstatic.com/media/5ebb5f_64ab48be18e340f69b9033420c43beac~mv2.jpg/v1/fit/w_1000,h_1000,q_80,enc_auto/step1.jpg" alt="배양 접시에 세포 배양액을 다루는 모습" loading="lazy"></div><span class="no">01</span><h3>원료세포 선정 · 확보</h3><p>최적의 줄기세포 원료를 선정하고 안정적으로 확보합니다.</p></article>
+      <article class="step rv"><div class="im"><img src="https://static.wixstatic.com/media/5ebb5f_fab522897c9f4d8288ea38baa9c08251~mv2.jpg/v1/fit/w_1000,h_1000,q_80,enc_auto/step2.jpg" alt="현미경으로 시료를 관찰하는 모습" loading="lazy"></div><span class="no">02</span><h3>세포주 최적화</h3><p>거핵세포 분화 효율을 높이는 세포주를 구축합니다.</p></article>
+      <article class="step rv"><div class="im"><img src="https://static.wixstatic.com/media/5ebb5f_6409ded837d94e88834889123d8b221b~mv2.jpg/v1/fit/w_1000,h_1000,q_80,enc_auto/step3.jpg" alt="스테인리스 배양 설비" loading="lazy"></div><span class="no">03</span><h3>대량배양 공정 구축</h3><p>50L 바이오리액터 기반의 대량생산 시스템을 갖췄습니다.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- SCALE-UP -->
+<section class="sec scale dark">
+  <div class="bg" aria-hidden="true"><img src="https://static.wixstatic.com/media/5ebb5f_9a7ac430d9e3478d9dbc7135fe84ff06~mv2.jpg/v1/fit/w_2000,h_2000,q_80,enc_auto/scale.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="kick rv">Scale-up</div>
+    <h2 class="h2 rv">세계 최초 50L 규모에서<br>검증한 <em>대량생산</em></h2>
+    <p class="lead rv">Bioreactor 배양공정 개발로 고순도 인공혈소판을 대량 생산합니다.</p>
+    <div class="stats">
+      <div class="stat rv"><div class="v">50<span class="u">L</span></div><p>세계 최초 50L 규모 배양기에서<br>인공혈소판 생산 성공</p></div>
+      <div class="stat rv"><div class="v">1.16<span class="u">× 10¹⁰ /L</span></div><p>인공혈소판 생산량</p></div>
+      <div class="stat rv"><div class="v">99.87<span class="u">%</span></div><p>인공혈소판 순도</p></div>
+    </div>
+    <a href="../v2/platform.html" class="btn ghost rv">대량생산 공정 보기 <i>→</i></a>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section class="sec pipe dark">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kick rv">Pipeline</div>
+        <h2 class="h2 rv">수혈부터 재생 치료,<br><em>바이오소재까지</em></h2>
+      </div>
+      <a href="../v2/pipeline.html" class="btn ghost rv">파이프라인 <i>→</i></a>
+    </div>
+    <div class="pcards">
+      <a href="../v2/pipeline.html" class="pcard rv"><div class="im"><img src="https://static.wixstatic.com/media/5ebb5f_c1411c659c56438e9b2f0a48e558dabc~mv2.jpg/v1/fit/w_900,h_900,q_80,enc_auto/p101.jpg" alt="" loading="lazy"></div><div class="tx"><div class="code"><b>DCB-101</b><span>en-aPLT™</span></div><h3>수혈용 인공 혈소판</h3><p>응급 수혈 환자를 위한 인공 혈소판</p><div class="stage"><div class="bar"><i style="--w:44%"></i></div><div class="ticks"><span>Discovery</span><span>Pre-clinical</span><span>IND</span><span>Clinical</span></div></div></div></a>
+      <a href="../v2/pipeline.html" class="pcard rv"><div class="im"><img src="https://static.wixstatic.com/media/5ebb5f_e22d6170e24a4d98812be153d6821f80~mv2.jpg/v1/fit/w_900,h_900,q_80,enc_auto/p103.jpg" alt="" loading="lazy"></div><div class="tx"><div class="code"><b>DCB-103</b><span>i-aPLP™</span></div><h3>치료용 인공 혈소판</h3><p>재생 의약 타겟 혈소판 풍부 혈장</p><div class="stage"><div class="bar"><i style="--w:44%"></i></div><div class="ticks"><span>Discovery</span><span>Pre-clinical</span><span>IND</span><span>Clinical</span></div></div></div></a>
+      <a href="../v2/pipeline.html" class="pcard rv"><div class="im"><img src="https://static.wixstatic.com/media/5ebb5f_cdaa2fbbd1394603874fd185ac695dff~mv2.jpg/v1/fit/w_900,h_900,q_80,enc_auto/p301.jpg" alt="" loading="lazy"></div><div class="tx"><div class="code"><b>DCB-301</b><span>i-ahPLys™</span></div><h3>첨단바이오소재로서의 인공혈소판 용해물</h3><p>줄기세포 유래 혈소판 용해물</p><div class="stage"><div class="bar"><i style="--w:66%"></i></div><div class="ticks"><span>Development</span><span>Commercialize</span></div></div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- GMP -->
+<section class="gmp">
+  <div class="bg" aria-hidden="true"><img src="https://static.wixstatic.com/media/5ebb5f_4ed4152de3034d81878c849cd8d76502~mv2.jpg/v1/fit/w_2000,h_2000,q_80,enc_auto/gmp.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="kick rv" style="color:var(--amber-l)">Manufacturing</div>
+    <h2 class="h2 rv" style="color:#fff">연구에서 생산으로,<br>안양 GMP 생산시설</h2>
+    <p class="lead rv" style="color:#DCCBBB">인공혈소판 대량생산을 위한 안양공장을 인수해 공식 가동을 시작했습니다.</p>
+    <div class="facts">
+      <div class="rv"><b>2026.02</b><span>안양공장 공식 가동</span></div>
+      <div class="rv"><b>50L × 2기</b><span>배양기 신규 도입 예정</span></div>
+      <div class="rv"><b>2028</b><span>GMP 인증 획득 목표</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kick rv">News</div><h2 class="h2 rv">듀셀 소식</h2></div>
+      <a href="../v2/news.html" class="btn line rv">전체 보기 <i>→</i></a>
+    </div>
+    <div class="ncards">
+      <a href="../v2/news.html" class="ncard rv"><div class="top"><span>News</span><span>2026.08</span></div><h3>듀셀, 상장 주관사 유진투자증권으로 선정… IPO 본격 착수</h3><p>내년 기술성평가 신청, 2028년 이후 코스닥 상장 목표. 인공혈소판 플랫폼 기반 사업화·치료제 개발 병행</p><span class="go">자세히 보기 →</span></a>
+      <a href="../v2/news.html" class="ncard rv"><div class="top"><span>News</span><span>2026.03</span></div><h3>듀셀, 시리즈C 투자유치 완료</h3><p>인공혈소판 대량생산 및 GMP 생산 체계 구축 가속화</p><span class="go">자세히 보기 →</span></a>
+      <a href="../v2/news.html" class="ncard rv"><div class="top"><span>News</span><span>2026.03</span></div><h3>듀셀, 인공혈소판 대량생산용 GMP(안양공장) 인수 완료</h3><p>2026년 상반기 50리터 규모 배양기 2기 신규 도입, 2028년까지 GMP 인증 획득 목표</p><span class="go">자세히 보기 →</span></a>
+      <a href="../v2/news.html" class="ncard rv"><div class="top"><span>News</span><span>2026.01</span></div><h3>듀셀, 세계 최초 50L 규모 배양기에서 인공혈소판 생산 성공</h3><p>대량생산 공정 검증으로 상용화를 위한 기반 마련</p><span class="go">자세히 보기 →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="sec loc">
+  <div class="wrap">
+    <div class="head"><div><div class="kick rv">Contact us</div><h2 class="h2 rv">오시는 길</h2></div></div>
+    <div class="locs">
+      <div class="lc rv"><div class="tg">Headquarters · R&amp;D</div><h3>본사 · 연구소</h3><dl><dt>주소</dt><dd>경기도 성남시 분당구 대왕판교로 660<br>유스페이스1 A동 307호</dd><dt>TEL</dt><dd>031-8023-9830</dd><dt>FAX</dt><dd>031-8023-9831</dd><dt>E-mail</dt><dd>info@dewcell.com</dd></dl><a href="../v2/about-contact.html#location" class="btn line">오시는 길 <i>→</i></a></div>
+      <div class="lc rv"><div class="tg">Manufacturing · GMP</div><h3>안양공장 (GMP)</h3><dl><dt>주소</dt><dd>경기도 안양시 동안구 엘에스로116번길 118<br>안양2차 SKV1센터 831호</dd><dt>TEL</dt><dd>031-347-8023</dd><dt>FAX</dt><dd>031-347-8022</dd><dt>E-mail</dt><dd>info@dewcell.com</dd></dl><a href="../v2/about-contact.html#location" class="btn line">오시는 길 <i>→</i></a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="../v2/images/logo_w.png" alt="DewCell"><p>주식회사 듀셀 · 대표이사 이민우<br>사업자등록번호 182-88-01992<br>info@dewcell.com</p></div>
+      <div><h4>본사 · 연구소</h4><p>경기도 성남시 분당구 대왕판교로 660<br>유스페이스1 A동 307호<br>TEL 031-8023-9830<br>FAX 031-8023-9831</p></div>
+      <div><h4>안양공장 (GMP)</h4><p>경기도 안양시 동안구 엘에스로116번길 118<br>안양2차 SKV1센터 831호<br>TEL 031-347-8023<br>FAX 031-347-8022</p></div>
+    </div>
+    <div class="bt">
+      <span>Copyright © DewCell. All Rights Reserved.</span>
+      <div class="sns">
+        <a href="https://www.linkedin.com/company/dewcell/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.6 8.65 22 11.2 22 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21h-4z"/></svg></a>
+        <a href="https://www.instagram.com/dewcell_sopani/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.8a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17 5.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 3.6c2.7 0 3 0 4.1.06 2.8.13 4.1 1.45 4.2 4.2.05 1.07.06 1.4.06 4.1s0 3-.06 4.1c-.13 2.75-1.4 4.07-4.2 4.2-1.07.05-1.4.06-4.1.06s-3 0-4.1-.06c-2.8-.13-4.07-1.46-4.2-4.2C3.6 15 3.6 14.7 3.6 12s0-3 .06-4.1C3.8 5.1 5.1 3.8 7.9 3.7 9 3.6 9.3 3.6 12 3.6zM12 2c-2.7 0-3.05 0-4.12.06C4.24 2.23 2.23 4.24 2.06 7.88 2 8.95 2 9.3 2 12s0 3.05.06 4.12c.17 3.64 2.18 5.65 5.82 5.82C8.95 22 9.3 22 12 22s3.05 0 4.12-.06c3.63-.17 5.66-2.18 5.82-5.82C22 15.05 22 14.7 22 12s0-3.05-.06-4.12c-.16-3.63-2.18-5.65-5.82-5.82C15.05 2 14.7 2 12 2z"/></svg></a>
+        <a href="https://www.facebook.com/p/%EB%93%80%EC%85%80-Dewcell-61578264883639/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.6c0-.85.2-1.3 1.5-1.3H17V2.2c-.3 0-1.3-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5v2H7.5V12H10v10h4V12h2.8l.4-3.5z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var hd=document.getElementById('hd');
+  function onScroll(){hd.classList.toggle('solid',window.scrollY>window.innerHeight*0.6)}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var m=document.getElementById('mnav'),b=document.querySelector('.hbg'),x=m.querySelector('.x');
+  b.addEventListener('click',function(){m.hidden=false;b.setAttribute('aria-expanded','true')});
+  x.addEventListener('click',function(){m.hidden=true;b.setAttribute('aria-expanded','false')});
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
