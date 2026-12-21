@@ -42,13 +42,13 @@ section.peach.screen{min-height:0!important;padding:clamp(80px,7vw,112px) 0!impo
 .dt:focus-visible,.pp:focus-visible{outline:2px solid var(--amber-d);outline-offset:4px}
 @media (max-width:820px){
  .hs{min-height:calc(100svh - var(--hd))}
- .hs .sl::after,.hs .sl[data-i="1"]::after,.hs .sl[data-i="2"]::after{background:linear-gradient(180deg,rgba(252,245,236,.96) 0%,rgba(252,245,236,.86) 40%,rgba(252,245,236,.2) 68%,rgba(252,245,236,0) 100%)}
- .hs .sc{align-items:flex-start;padding-top:11svh;text-align:center;justify-content:center}
+ .hs .sl::after,.hs .sl[data-i="1"]::after,.hs .sl[data-i="2"]::after{background:linear-gradient(0deg,rgba(252,245,236,.97) 0%,rgba(252,245,236,.9) 34%,rgba(252,245,236,.25) 60%,rgba(252,245,236,0) 78%)}
+ .hs .sc{align-items:flex-end;padding-bottom:120px;text-align:center;justify-content:center}
  .hs .st{font-size:clamp(34px,8.6vw,52px)}
  .hs .sk{padding-left:0}
  .hs .bgv{object-position:62% 50%}
- .hs .sl[data-i="1"] .bgv{object-position:70% 50%}
- .hs .sl[data-i="2"] .bgv{width:100%;object-position:60% 50%}
+ .hs .sl[data-i="1"] .bgv{object-position:74% 30%}
+ .hs .sl[data-i="2"] .bgv{width:100%;object-position:52% 20%}
  .hctl{bottom:28px;justify-content:center;gap:16px}
  .dts{gap:16px}
  .dt{column-gap:8px}
@@ -68,6 +68,7 @@ section.peach.screen{min-height:0!important;padding:clamp(80px,7vw,112px) 0!impo
 .pf3 li>p{margin-bottom:32px}
 @media (max-width:1024px){.pf3 li{display:block!important}.pf3 .im{grid-row:auto!important}}
 @media (max-width:767px){.pf3 .im{height:200px!important}.pf3 li>.no,.pf3 li>h3,.pf3 li>p{margin-left:22px;margin-right:22px}.pf3 li>p{margin-bottom:26px}}
+@media (max-width:767px){.hvbg img{top:0!important;height:100%!important;object-position:42% 12%!important}.pcard .ticks.n4{flex-wrap:nowrap!important;justify-content:space-between;gap:6px!important}.pcard .ticks.n4 span{font-size:14px;white-space:nowrap}}
 /* ---- Pipeline: full photo ---- */
 .pcard .im{background:none!important;padding:0;overflow:hidden;position:relative}
 .pcard .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,26,18,0) 55%,rgba(42,26,18,.35) 100%)}
