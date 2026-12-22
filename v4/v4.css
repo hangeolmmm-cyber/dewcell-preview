@@ -287,13 +287,13 @@ section.ab{background:#faead7;padding-bottom:clamp(96px,8vw,140px)!important}
 .trio .flow i{--z:calc(5px + var(--n) * 2px);width:var(--z);height:var(--z);border-radius:50%;background:color-mix(in srgb,#ee8f1c calc(20% + var(--n) * 20%),#cdb9a6)}
 /* 등장 */
 .trio.mo .mv,.trio.mo b,.trio.mo small,.trio.mo .flow i{opacity:0}
-.trio.go b,.trio.go small{animation:tfade .7s ease both}
-.trio.go .dw .mv{animation:tdrop 1.05s both;transform-origin:50% 100%}
-.trio.go .ce .mv{animation:tpop .95s cubic-bezier(.3,1.5,.5,1) .5s both}
-.trio.go .dw b{animation-delay:.6s}.trio.go .ce b{animation-delay:.8s}
-.trio.go .flow i{animation:tdot .45s ease calc(1.95s + var(--n) * .13s) both,tflow 2s ease-in-out calc(3.2s + var(--n) * .16s) infinite}
-.trio.go .dc .mv{animation:tborn 1.1s cubic-bezier(.2,.9,.25,1) 1s both}
-.trio.go .dc b{animation-delay:1.35s}.trio.go .dc small{animation-delay:1.5s}
+.trio.go b,.trio.go small{animation:tfade .5s ease both}
+.trio.go .dw .mv{animation:tdrop .75s both;transform-origin:50% 100%}
+.trio.go .ce .mv{animation:tpop .65s cubic-bezier(.3,1.5,.5,1) .25s both}
+.trio.go .dw b{animation-delay:.35s}.trio.go .ce b{animation-delay:.45s}
+.trio.go .flow i{animation:tdot .3s ease calc(.65s + var(--n) * .07s) both,tflow 1.5s ease-in-out calc(1.8s + var(--n) * .11s) infinite}
+.trio.go .dc .mv{animation:tborn .75s cubic-bezier(.2,.9,.25,1) 1s both}
+.trio.go .dc b{animation-delay:1.25s}.trio.go .dc small{animation-delay:1.35s}
 @keyframes tfade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes tdrop{0%{opacity:0;transform:translateY(-130px) scale(.9,1.12);animation-timing-function:cubic-bezier(.5,0,.9,.6)}20%{opacity:1}52%{opacity:1;transform:none}64%{transform:scale(1.16,.8)}80%{transform:scale(.95,1.06)}100%{opacity:1;transform:none}}
 @keyframes tpop{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:none}}
@@ -301,10 +301,10 @@ section.ab{background:#faead7;padding-bottom:clamp(96px,8vw,140px)!important}
 @keyframes tflow{0%,60%,100%{transform:none}28%{transform:translateX(calc(var(--d,1) * 5px)) scale(1.45)}}
 @keyframes tborn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
 /* 등장 후 잔잔한 반복 */
-.trio.go .dw .idl{animation:tbob 4.2s ease-in-out 1.6s infinite}
-.trio.go .ce .idl{animation:tbreath 5s ease-in-out 1.8s infinite}
-.trio.go .dc .idl{animation:tpulse 2s ease-in-out 3.9s infinite}
-.trio.go .dc .mv::before{animation:tglow 2s ease-in-out 3.9s infinite}
+.trio.go .dw .idl{animation:tbob 3s ease-in-out 1s infinite}
+.trio.go .ce .idl{animation:tbreath 3.6s ease-in-out 1.1s infinite}
+.trio.go .dc .idl{animation:tpulse 1.5s ease-in-out 2.3s infinite}
+.trio.go .dc .mv::before{animation:tglow 1.5s ease-in-out 2.3s infinite}
 @keyframes tbob{0%,100%{transform:none}45%{transform:translateY(-9px) scale(.98,1.03)}}
 @keyframes tbreath{0%,100%{transform:none}50%{transform:scale(1.06) rotate(10deg)}}
 @keyframes tpulse{0%,60%,100%{transform:none}28%{transform:scale(1.045)}}
@@ -346,3 +346,7 @@ section.ab{background:#faead7;padding-bottom:clamp(96px,8vw,140px)!important}
 .home .hd.top .hbg i{background:#fff}
 .home .hs{margin-top:calc(var(--hd) * -1);min-height:100svh}
 @media (min-width:821px){.home .hs .hcopy{padding-top:var(--hd)}}
+/* 스무스 스크롤 (Lenis) */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+html.lenis.lenis-scrolling iframe{pointer-events:none}

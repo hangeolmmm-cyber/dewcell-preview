@@ -1,6 +1,21 @@
 (() => {
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 전체 페이지 스무스 스크롤 (동작 줄이기 설정이면 끔, 터치 기기는 기본 스크롤)
+  let ln = null;
+  if (!rm && window.Lenis) {
+    const locked = () => document.documentElement.style.overflow === 'hidden' || document.body.style.overflow === 'hidden';
+    ln = new Lenis({ lerp: .1, wheelMultiplier: 1, anchors: true, prevent: n => locked() || !!(n.closest && n.closest('.modal,.mnav')) });
+    if (window.gsap && window.ScrollTrigger) {
+      ln.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => ln.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+    } else { const raf = t => { ln.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  }
+  const goTo = (el, block) => {
+    if (!ln) return el.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block });
+    ln.resize(); ln.scrollTo(el, { offset: block === 'center' ? -Math.max(0, (innerHeight - el.offsetHeight) / 2) : 0 });
+  };
+
   // 메인 헤더: 맨 위에서는 투명, 내려가면 배경색
   const hd = document.querySelector('.home .hd');
   if (hd) {
@@ -60,11 +75,11 @@
     const T = [...pop.querySelectorAll('.ptabs button')], P = [...pop.querySelectorAll('.pp3')], tg = document.querySelector('.tgl');
     const refresh = () => setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 650);
     const tab = i => { T.forEach((t, k) => t.setAttribute('aria-selected', k === i)); P.forEach((p, k) => p.hidden = k !== i); refresh(); };
-    const open = (o, i) => { if (i !== undefined) tab(i); pop.classList.toggle('open', o); tg.setAttribute('aria-expanded', o); refresh(); if (o) setTimeout(() => pop.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }), 120); };
+    const open = (o, i) => { if (i !== undefined) tab(i); pop.classList.toggle('open', o); tg.setAttribute('aria-expanded', o); refresh(); if (o) setTimeout(() => goTo(pop, 'start'), 120); };
     T.forEach((t, i) => t.onclick = () => tab(i));
     tg.onclick = () => open(!pop.classList.contains('open'));
     document.querySelectorAll('.ps3 button').forEach(b => b.onclick = () => open(true, +b.dataset.t));
-    pop.querySelector('.x').onclick = () => { open(false); tg.focus({ preventScroll: true }); document.querySelector('.ps3').scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center' }); };
+    pop.querySelector('.x').onclick = () => { open(false); tg.focus({ preventScroll: true }); goTo(document.querySelector('.ps3'), 'center'); };
   }
 
   // 파이프라인 코드 클릭 → 설명
