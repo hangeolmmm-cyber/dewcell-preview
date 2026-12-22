@@ -1,6 +1,16 @@
 (() => {
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 메인 헤더: 맨 위에서는 투명, 내려가면 배경색
+  const hd = document.querySelector('.home .hd');
+  if (hd) {
+    const hb = hd.querySelector('.hbg');
+    const set = () => hd.classList.toggle('top', scrollY < 24 && !(hb && hb.getAttribute('aria-expanded') === 'true'));
+    addEventListener('scroll', set, { passive: true });
+    if (hb) new MutationObserver(set).observe(hb, { attributes: true, attributeFilter: ['aria-expanded'] });
+    set();
+  }
+
   // About: 이슬 + 세포 = 듀셀 모션 (화면에 들어올 때 시작)
   const trio = document.querySelector('.trio');
   if (trio && !rm && 'IntersectionObserver' in window) {
