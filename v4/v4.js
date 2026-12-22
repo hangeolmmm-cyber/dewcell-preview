@@ -49,7 +49,7 @@
     document.title = o.t + ' | DewCell'; $('.ntit').textContent = o.t; $('.ndate').textContent = o.d;
     o.b.forEach(x => { const p = document.createElement('p'); p.textContent = x; $('.nbody').append(p); });
     if (o.m) { const f = $('.nfig'), g = f.querySelector('img'); g.width = o.w; g.height = o.h; g.alt = o.t; g.src = 'https://static.wixstatic.com/media/' + o.m; g.style.maxWidth = Math.min(o.w * 1.3, 960) + 'px'; f.hidden = false; }
-    $('.nsrc a').href = o.u;
+    if (o.u) $('.nsrc a').href = o.u; else $('.nsrc').hidden = true;
     [['.pv', L[i - 1]], ['.nx', L[i + 1]]].forEach(([s, x]) => { const a = $(s); if (!x) { a.style.visibility = 'hidden'; return; } a.href = 'news-view.html?n=' + x.k; a.querySelector('b').textContent = x.t; });
   }
 
