@@ -12,7 +12,7 @@
         let d = ((i - cur) % n + n) % n; if (d > n / 2) d -= n;
         const a = Math.abs(d);
         c.style.transform = `translateX(${d * w * gap - Math.sign(d) * (a > 1 ? w * .16 * (a - 1) : 0)}px) scale(${1 - a * .1}) rotateY(${-d * 9}deg)`;
-        c.style.opacity = a === 0 ? 1 : a === 1 ? .62 : .28;
+        c.style.filter = a === 0 ? 'none' : a === 1 ? 'brightness(.6)' : 'brightness(.36)';
         c.style.zIndex = 5 - a;
         c.classList.toggle('on', !a);
         c.tabIndex = a ? -1 : 0;
