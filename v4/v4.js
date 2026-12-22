@@ -16,6 +16,30 @@
     ln.resize(); ln.scrollTo(el, { offset: block === 'center' ? -Math.max(0, (innerHeight - el.offsetHeight) / 2) : 0 });
   };
 
+  // 뉴스 목록: 12건씩 + 검색
+  const nl = document.querySelector('.nlist');
+  if (nl) {
+    const all = [...nl.children], pg = document.querySelector('.pager'), inp = document.querySelector('.srch input'), btn = document.querySelector('.srch button');
+    const cnt = document.querySelector('.bbs-top b'), none = document.querySelector('.nnone'), N = 12;
+    let hit = all, cur = 1;
+    const draw = (move) => {
+      const last = Math.max(1, Math.ceil(hit.length / N)); cur = Math.min(Math.max(1, cur), last);
+      all.forEach(c => { c.hidden = true; });
+      hit.slice((cur - 1) * N, cur * N).forEach(c => { c.hidden = false; });
+      cnt.textContent = hit.length; none.hidden = hit.length > 0; pg.hidden = last < 2;
+      pg.innerHTML = '';
+      const add = (t, n, l, off) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-label', l); b.disabled = !!off; if (n === cur && t === String(n)) { b.className = 'on'; b.setAttribute('aria-current', 'page'); } b.onclick = () => { cur = n; draw(true); }; pg.append(b); };
+      add('‹', cur - 1, '이전 페이지', cur === 1); for (let i = 1; i <= last; i++) add(String(i), i, i + '페이지'); add('›', cur + 1, '다음 페이지', cur === last);
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+      if (move) goTo(document.querySelector('.bbs-top'), 'start');
+    };
+    const find = () => { const q = inp.value.trim().toLowerCase(); hit = q ? all.filter(c => c.textContent.toLowerCase().includes(q)) : all; cur = 1; draw(); };
+    btn.onclick = e => { e.preventDefault(); find(); };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); find(); } });
+    inp.addEventListener('input', () => { if (!inp.value) find(); });
+    draw();
+  }
+
   // 메인 헤더: 맨 위에서는 투명, 내려가면 배경색
   const hd = document.querySelector('.home .hd');
   if (hd) {
