@@ -314,8 +314,8 @@ section.ab{background:#faead7;padding-bottom:clamp(96px,8vw,140px)!important}
  .trio .flow{gap:4px}.trio .flow i{--z:calc(3px + var(--n) * 1px)}
  .trio small{font-size:13px;letter-spacing:-.03em;white-space:normal;text-wrap:balance}}
 @media (max-width:767px){.trio .ic{height:calc(var(--h) * .72)}.trio .ce .ic{height:calc(var(--h) * .58)}.trio .flow i:first-child{display:none}}
-/* 생산시설 사진: 물방울 모양 (꼭짓점 오른쪽 위) */
+/* 생산시설 사진: 물방울 모양 (꼭짓점 왼쪽 위) */
 .fac .fgrid{max-width:1720px;padding-inline:calc(var(--pad) + var(--ov));grid-template-columns:minmax(0,46fr) minmax(0,46fr);gap:clamp(48px,6.4vw,116px)}
-.fac figure{margin:0;width:100%;max-width:660px;aspect-ratio:1.06;border-radius:50% 18px 50% 50%;overflow:hidden}
-.fac figure img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:86% 50%;border-radius:0}
+.fac figure{margin:0;width:100%;max-width:660px;aspect-ratio:1.06;border-radius:18px 41% 50% 50%;overflow:hidden}
+.fac figure img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:100% 50%;border-radius:0}
 @media (max-width:1024px){.fac .fgrid{grid-template-columns:1fr;gap:44px}.fac .ft2{padding:0}.fac figure{max-width:520px;margin:0 auto}}
