@@ -360,3 +360,7 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 @media (max-width:767px){.pltbg{opacity:.17}}
 /* 이전 HTML이 캐시에 남아 있어도 제거된 배경이 보이지 않게 */
 .hpipe .pbg{display:none}
+/* 뉴스 페이지: 메인과 같은 카드형 */
+.nlist{row-gap:28px;margin-top:28px}
+.nlist+.pager{margin-top:56px}
+@media (max-width:767px){.nlist{row-gap:18px}}
