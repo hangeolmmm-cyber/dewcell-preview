@@ -311,3 +311,15 @@ section.ab{background:#faead7;padding-bottom:clamp(96px,8vw,140px)!important}
  .trio small{font-size:13px;letter-spacing:-.03em;max-width:96px}.trio .op{font-size:22px}}
 .trio .mv::before{pointer-events:none}
 @media (max-width:767px){.trio .ce .ic{height:calc(var(--h) * .7)}.trio .ce .mv{padding-bottom:5px}}
+/* 듀셀을 크게, 이슬·세포는 작게 */
+.trio{--h:clamp(190px,15.5vw,256px);--s:.47;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.35fr);max-width:940px}
+.trio .ic{height:calc(var(--h) * var(--s))}
+.trio .op{height:calc(var(--h) * (2 - var(--s)));font-size:clamp(26px,2vw,34px)}
+.trio .it:not(.dc) b{font-size:clamp(21px,1.6vw,26px);line-height:1.5}
+.trio .dc b{font-size:clamp(30px,2.5vw,42px);line-height:1.1}
+.trio .dc .mv::before{width:calc(var(--h) * 1.5)}
+@media (max-width:767px){.trio{--h:138px;--s:.5;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.5fr)}
+ .trio .ce .ic{height:calc(var(--h) * .46)}.trio .ce .mv{padding-bottom:3px}
+ .trio .it:not(.dc) b{font-size:18px}.trio .dc b{font-size:27px}.trio .op{font-size:20px}
+ .trio small{max-width:none;white-space:normal;text-wrap:balance}}
+@media (min-width:768px){.trio{margin:clamp(32px,2.8vw,48px) 0 clamp(36px,3vw,48px)}}
