@@ -319,3 +319,13 @@ section.ab{background:#faead7;padding-bottom:clamp(96px,8vw,140px)!important}
 .fac figure{margin:0;width:100%;max-width:660px;aspect-ratio:1.06;border-radius:18px 41% 50% 50%;overflow:hidden}
 .fac figure img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:100% 50%;border-radius:0}
 @media (max-width:1024px){.fac .fgrid{grid-template-columns:1fr;gap:44px}.fac .ft2{padding:0}.fac figure{max-width:520px;margin:0 auto}}
+/* 뉴스 썸네일 */
+.ncard{padding-top:0;overflow:hidden}
+.ncard .nth{display:block;aspect-ratio:16/10;margin:0 -32px 24px;overflow:hidden}
+.ncard .nth img,.bbs .nt img{display:block;width:100%;height:100%;object-fit:cover}
+.ncard .nth img{transition:scale .6s var(--ease)}.ncard:hover .nth img{scale:1.05}
+.bbs .nt{display:flex;align-items:center;gap:28px;line-height:1.5}
+.bbs .nt img{flex:none;width:152px;height:95px;border-radius:12px}
+@media (max-width:1024px){.ncard .nth{margin-inline:-22px}}
+@media (max-width:767px){.bbs .nt{gap:16px;align-items:flex-start}.bbs .nt img{width:112px;height:76px;border-radius:10px}
+ .bbs tr:has(.nt){position:relative}.bbs tr:has(.nt) .nt{min-height:76px}.bbs tr:has(.nt) td.d{position:absolute;left:128px;bottom:16px;margin:0;font-size:14px}.bbs .nt>span{padding-bottom:26px}}
