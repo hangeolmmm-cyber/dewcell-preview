@@ -234,3 +234,17 @@ section.ab{position:relative;overflow:hidden;background:#f8e6d0;min-height:0!imp
  .lxi .map{grid-column:1 / 8;height:auto;min-height:500px}.lxi .info{grid-column:8 / 13}
  .lxi:nth-child(even) .map{grid-column:6 / 13}.lxi:nth-child(even) .info{grid-column:1 / 6}
 }
+/* 왼쪽 기준선 통일 */
+.dt span{white-space:nowrap}
+.ps3,.pop{margin-inline:0}
+.ldr>.wrap>*{margin-inline:var(--ov)}
+.ldr .lp .mt{padding-inline:0}
+@media (max-width:767px){.dt{gap:6px}.dt i{width:clamp(28px,9vw,40px)}
+ .ab .eq b+*,.ab .eq small{letter-spacing:-.03em}}
+@media (max-width:767px){.ab .eq .it:last-child span{white-space:normal;max-width:96px;margin-inline:auto;text-align:center;line-height:1.35;text-wrap:balance}}
+.ldr .lp .mt>*:first-child,.ldr .lp .mt .r,.ldr .lp .mt h3{padding-left:0;margin-left:0}
+@media (max-width:767px){.ldr .lp .mt span:not(.plus){white-space:nowrap;letter-spacing:-.03em}.ldr .lp .plus{width:32px;height:32px}}
+.ldr .lp{display:flex;flex-direction:column;justify-content:flex-start}
+.ldr .lp>*{width:100%}
+.ldr .lp .role,.ldr .lp h3{padding-inline:0}
+@media (max-width:767px){.ldr .lp .role{white-space:nowrap}}
