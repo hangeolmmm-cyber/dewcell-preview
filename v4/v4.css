@@ -329,3 +329,7 @@ section.ab{background:#faead7;padding-bottom:clamp(96px,8vw,140px)!important}
 @media (max-width:1024px){.ncard .nth{margin-inline:-22px}}
 @media (max-width:767px){.bbs .nt{gap:16px;align-items:flex-start}.bbs .nt img{width:112px;height:76px;border-radius:10px}
  .bbs tr:has(.nt){position:relative}.bbs tr:has(.nt) .nt{min-height:76px}.bbs tr:has(.nt) td.d{position:absolute;left:128px;bottom:16px;margin:0;font-size:14px}.bbs .nt>span{padding-bottom:26px}}
+/* 뉴스 제목·요약 최대 두 줄 */
+.ncard h3,.ncard p,.bbs .nt>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.ncard p{flex:none}.ncard .go{margin-top:auto;padding-top:20px}
+@media (max-width:767px){.bbs .nt>span{padding-bottom:0;margin-bottom:26px}}
