@@ -1,0 +1,61 @@
+(() => {
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 메인 파이프라인 캐러셀
+  const car = document.querySelector('.pcar');
+  if (car) {
+    const C = [...car.querySelectorAll('.pcard')], D = [...car.querySelectorAll('.pdots button')], st = car.querySelector('.pstage'), n = C.length;
+    let cur = 0, paused = rm, tm;
+    const draw = () => {
+      const w = C[0].offsetWidth, gap = innerWidth < 768 ? .9 : .84;
+      C.forEach((c, i) => {
+        let d = ((i - cur) % n + n) % n; if (d > n / 2) d -= n;
+        const a = Math.abs(d);
+        c.style.transform = `translateX(${d * w * gap - Math.sign(d) * (a > 1 ? w * .16 * (a - 1) : 0)}px) scale(${1 - a * .1}) rotateY(${-d * 9}deg)`;
+        c.style.opacity = a === 0 ? 1 : a === 1 ? .62 : .28;
+        c.style.zIndex = 5 - a;
+        c.classList.toggle('on', !a);
+        c.tabIndex = a ? -1 : 0;
+        a ? c.setAttribute('aria-hidden', 'true') : c.removeAttribute('aria-hidden');
+      });
+      D.forEach((b, i) => { b.classList.toggle('on', i === cur); b.setAttribute('aria-current', i === cur); });
+    };
+    const arm = () => { clearInterval(tm); if (!paused) tm = setInterval(() => go(cur + 1), 4500); };
+    const go = i => { cur = (i + n) % n; draw(); };
+    car.querySelector('.prev').onclick = () => { go(cur - 1); arm(); };
+    car.querySelector('.next').onclick = () => { go(cur + 1); arm(); };
+    D.forEach((b, i) => b.onclick = () => { go(i); arm(); });
+    const pp = car.querySelector('.pz');
+    const setP = v => { paused = v; car.classList.toggle('paused', v); pp.setAttribute('aria-label', v ? '재생' : '일시정지'); arm(); };
+    pp.onclick = () => setP(!paused);
+    let x0 = null, moved = false;
+    st.addEventListener('pointerdown', e => { x0 = e.clientX; moved = false; });
+    addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { moved = true; go(cur + (dx < 0 ? 1 : -1)); arm(); } });
+    st.addEventListener('pointercancel', () => { x0 = null; });
+    C.forEach((c, i) => { c.draggable = false; c.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; return; } if (i !== cur) { e.preventDefault(); go(i); arm(); } }); });
+    addEventListener('resize', draw);
+    draw(); setP(paused);
+  }
+
+  // 플랫폼 설명 펼침
+  const pop = document.querySelector('.pop');
+  if (pop) {
+    const T = [...pop.querySelectorAll('.ptabs button')], P = [...pop.querySelectorAll('.pp3')], tg = document.querySelector('.tgl');
+    const refresh = () => setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 650);
+    const tab = i => { T.forEach((t, k) => t.setAttribute('aria-selected', k === i)); P.forEach((p, k) => p.hidden = k !== i); refresh(); };
+    const open = (o, i) => { if (i !== undefined) tab(i); pop.classList.toggle('open', o); tg.setAttribute('aria-expanded', o); refresh(); if (o) setTimeout(() => pop.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }), 120); };
+    T.forEach((t, i) => t.onclick = () => tab(i));
+    tg.onclick = () => open(!pop.classList.contains('open'));
+    document.querySelectorAll('.ps3 button').forEach(b => b.onclick = () => open(true, +b.dataset.t));
+    pop.querySelector('.x').onclick = () => { open(false); tg.focus({ preventScroll: true }); document.querySelector('.ps3').scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center' }); };
+  }
+
+  // 파이프라인 코드 클릭 → 설명
+  const B = [...document.querySelectorAll('.cbtn')];
+  B.forEach(b => b.onclick = () => {
+    const r = b.closest('.row'), o = !r.classList.contains('open');
+    B.forEach(x => { x.closest('.row').classList.remove('open'); x.setAttribute('aria-expanded', 'false'); });
+    if (o) { r.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+    window.ScrollTrigger && ScrollTrigger.refresh();
+  });
+})();
