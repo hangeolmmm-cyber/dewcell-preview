@@ -373,3 +373,17 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 .pager button.on{background:var(--ink);color:#fff}.pager button:disabled{opacity:.35;cursor:default}
 .pager button:not(.on):not(:disabled):hover{color:var(--amber-d)}
 .pager[hidden]{display:none}
+/* 뉴스 상세 */
+.nart{max-width:960px;margin:0 auto}
+.ntit{font-size:clamp(26px,2.4vw,42px);line-height:1.4;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+.ndate{margin-top:18px;padding-bottom:28px;border-bottom:1px solid var(--line);color:var(--soft);font-size:16px}
+.nfig{margin:44px 0 0;text-align:center}.nfig[hidden]{display:none}
+.nfig img{display:inline-block;width:100%;height:auto;border-radius:20px}
+.nbody{margin-top:44px;font-size:18px;line-height:1.9;color:var(--ink)}.nbody p+p{margin-top:24px}
+.nsrc{margin-top:44px}
+.nnav{max-width:960px;margin:72px auto 0;display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line)}
+.nnav a{display:block;padding:26px 24px 26px 0;min-width:0}.nnav .nx{padding:26px 0 26px 24px;text-align:right;border-left:1px solid var(--line)}
+.nnav span{display:block;font-size:15px;color:var(--amber-d)}.nnav b{display:block;margin-top:6px;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nnav a:hover b{color:var(--amber-d)}
+.nback{margin-top:48px;text-align:center}
+@media (max-width:767px){.nfig,.nbody{margin-top:32px}.nfig img{border-radius:14px}.nbody{font-size:17px;line-height:1.8}.nnav{grid-template-columns:1fr;margin-top:56px}.nnav a,.nnav .nx{padding:20px 0;text-align:left;border-left:0}.nnav .nx{border-top:1px solid var(--line)}}
