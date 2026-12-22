@@ -266,3 +266,48 @@ section.ab{background:#faead7;padding-bottom:clamp(96px,8vw,140px)!important}
 .ab::before{display:none}
 .orb{padding-bottom:clamp(48px,5vw,84px)}
 @media (max-width:767px){section.ab{padding:72px 0 64px!important}.orb{padding-bottom:28px}}
+/* About: 중앙 정렬 2단 (글 / 이슬+세포=듀셀) */
+.abc{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ab .abc .kick{justify-content:center}.ab .abc .kick::after{display:none}
+.abc h2{font-size:var(--fs-sec);line-height:1.3}
+.abc .lead{margin-top:24px}
+.trio{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);width:100%;max-width:980px;margin:clamp(56px,5vw,84px) 0 clamp(48px,4.2vw,68px);--h:clamp(150px,12vw,196px)}
+.trio .it{display:flex;flex-direction:column;align-items:center}
+.trio .mv{display:flex;align-items:flex-end;justify-content:center;height:var(--h);margin-bottom:24px;position:relative}
+.trio .idl{display:block;position:relative;z-index:1}
+.trio .ic{display:block;width:auto;height:calc(var(--h) * .8);filter:drop-shadow(0 14px 18px rgba(170,96,24,.2))}
+.trio .dc .ic{height:var(--h)}
+.trio b{font-size:clamp(24px,2vw,32px);font-weight:700;line-height:1.2;letter-spacing:-.03em;color:var(--ink)}
+.trio .dc b{color:#5a3014}
+.trio small{margin-top:8px;font-size:16px;font-weight:600;line-height:1.4;color:var(--amber-d)}
+.trio .op{height:calc(var(--h) * 1.2);display:grid;place-items:center;font-size:clamp(28px,2.4vw,38px);font-weight:600;line-height:1;color:var(--amber-d)}
+.trio .dc .mv::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--h) * 1.7);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,196,104,.62) 0%,rgba(255,214,150,.3) 38%,transparent 68%)}
+/* 등장 */
+.trio.mo .mv,.trio.mo b,.trio.mo small,.trio.mo .op{opacity:0}
+.trio.go b,.trio.go small,.trio.go .op{animation:tfade .7s ease both}
+.trio.go .dw .mv{animation:tdrop 1.05s both;transform-origin:50% 100%}
+.trio.go .dw b{animation-delay:.6s}
+.trio.go .op{animation-delay:.85s}
+.trio.go .ce .mv{animation:tpop .95s cubic-bezier(.3,1.5,.5,1) .95s both}
+.trio.go .ce b{animation-delay:1.25s}
+.trio.go .ce~.op{animation-delay:1.65s}
+.trio.go .dc .mv{animation:tborn 1.2s cubic-bezier(.2,.9,.25,1) 1.9s both}
+.trio.go .dc b{animation-delay:2.4s}.trio.go .dc small{animation-delay:2.6s}
+@keyframes tfade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes tdrop{0%{opacity:0;transform:translateY(-150px) scale(.9,1.12);animation-timing-function:cubic-bezier(.5,0,.9,.6)}20%{opacity:1}52%{opacity:1;transform:none}64%{transform:scale(1.16,.8)}80%{transform:scale(.95,1.06)}100%{opacity:1;transform:none}}
+@keyframes tpop{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:none}}
+@keyframes tborn{from{opacity:0;transform:scale(.6) translateY(24px)}to{opacity:1;transform:none}}
+/* 등장 후 잔잔한 반복 */
+.trio.go .dw .idl{transform-origin:50% 100%;animation:tbob 4.2s ease-in-out 1.6s infinite}
+.trio.go .ce .idl{animation:tbreath 5s ease-in-out 2.2s infinite}
+.trio.go .ce .ic image{transform-box:fill-box}
+.trio.go .dc .idl{animation:tbob 4.8s ease-in-out 3.2s infinite}
+.trio.go .dc .mv::before{animation:tglow 4.8s ease-in-out 3.2s infinite}
+@keyframes tbob{0%,100%{transform:none}45%{transform:translateY(-14px) scale(.98,1.03)}}
+@keyframes tbreath{0%,100%{transform:none}50%{transform:scale(1.07) rotate(10deg)}}
+@keyframes tglow{0%,100%{transform:scale(.86);opacity:.65}45%{transform:scale(1.14);opacity:1}}
+@media (max-width:767px){.trio{--h:104px;margin:44px 0 36px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.25fr)}
+ .trio .mv{margin-bottom:14px}.trio b{font-size:20px}.trio .dc b{font-size:23px}
+ .trio small{font-size:13px;letter-spacing:-.03em;max-width:96px}.trio .op{font-size:22px}}
+.trio .mv::before{pointer-events:none}
+@media (max-width:767px){.trio .ce .ic{height:calc(var(--h) * .7)}.trio .ce .mv{padding-bottom:5px}}

@@ -1,6 +1,13 @@
 (() => {
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // About: 이슬 + 세포 = 듀셀 모션 (화면에 들어올 때 시작)
+  const trio = document.querySelector('.trio');
+  if (trio && !rm && 'IntersectionObserver' in window) {
+    trio.classList.add('mo');
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { trio.classList.add('go'); o.disconnect(); } }), { threshold: .45 }).observe(trio);
+  }
+
   // 메인 파이프라인 캐러셀
   const car = document.querySelector('.pcar');
   if (car) {
