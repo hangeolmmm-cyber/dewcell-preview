@@ -429,3 +429,8 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 .pop{scroll-margin-top:110px}
 /* 연혁: 연도 숫자와 첫 월의 글자 윗선 맞춤 */
 @media (min-width:768px){.yr ul{padding-top:14px}}
+/* 카드·목록 맨 아래 라인 제거 (표 안에서 줄을 나누는 선만 유지) */
+.pgrid li,.ldr .lp{border-bottom:0;padding-bottom:0}
+.ovtbl>div:last-child,.lxi dl div:last-child,.ptbl .grp:last-child,.nnav{border-bottom:0}
+.bbs tbody tr:last-child,.bbs tbody tr:last-child td{border-bottom:0}
+.ceo .sign{border-top:0;padding-top:0;margin-top:36px}
