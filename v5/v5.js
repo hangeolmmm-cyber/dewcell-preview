@@ -97,13 +97,24 @@
       const on = pf.classList.contains('mo'), p = on ? cl(-top / (pf.offsetHeight - H)) : 1;
       const e = ez(cl(p / .56)), k = 1 - e;
       im.style.clipPath = e >= 1 ? 'none' : `inset(${A.t * k}px ${A.r * k}px ${A.b * k}px ${A.l * k}px round ${A.q * k}px)`;
-      pf.style.setProperty('--e', e); pf.style.setProperty('--dim', .56 * cl(e * 2.4));
+      pf.style.setProperty('--e', e); pf.style.setProperty('--dim', .46 * cl(e * 2.4));
       num.forEach((o, i) => {
         const q = ez(cl((p - .5 - i * .05) / .26));
         o.r.style.opacity = q; o.r.style.translate = `0 ${(1 - q) * 46}px`;
         o.s.textContent = (o.n * q).toFixed(o.d);
       });
     };
+    // 세포 영상: 화면에 보일 때만 재생, 끝나기 전에 다음 영상과 겹쳐 이어짐
+    const V = [...pf.querySelectorAll('.pim video')]; let act = 0, seen = false;
+    V.forEach((v, i) => {
+      v.playbackRate = v.defaultPlaybackRate = .8;
+      v.addEventListener('timeupdate', () => {
+        if (i !== act || !v.duration || v.duration - v.currentTime > 1.1) return;
+        act = 1 - i; V[act].currentTime = 0; V[act].play().catch(() => {});
+        V[act].classList.add('on'); v.classList.remove('on');
+      });
+    });
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; V.forEach((v, i) => { if (!seen) v.pause(); else if (i === act) v.play().catch(() => {}); }); }, { rootMargin: '20%' }).observe(pf);
     const req = () => { if (!tick) tick = requestAnimationFrame(draw); };
     measure(); addEventListener('scroll', req, { passive: true }); addEventListener('resize', measure); addEventListener('load', measure);
     if (document.fonts) document.fonts.ready.then(measure);
