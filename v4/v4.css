@@ -427,3 +427,5 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 @media (max-width:1024px){.sdr>div,.sdl{grid-template-columns:1fr}.sdl figure{order:-1}}
 @media (max-width:767px){.sd3{grid-template-columns:1fr;gap:36px}.two{grid-template-columns:1fr;gap:12px}.cfl{gap:18px}.cfl figure+figure::before{left:-14px;width:7px;height:7px}.cfl figcaption{font-size:13px;letter-spacing:-.06em}#spop .ptabs{margin-right:52px}#spop .ptabs button{font-size:15px;padding:0 15px}}
 .pop{scroll-margin-top:110px}
+/* 연혁: 연도 숫자와 첫 월의 글자 윗선 맞춤 */
+@media (min-width:768px){.yr ul{padding-top:14px}}
