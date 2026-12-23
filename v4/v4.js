@@ -129,17 +129,24 @@
     draw(); setP(paused);
   }
 
-  // 플랫폼 설명 펼침
-  const pop = document.querySelector('.pop');
-  if (pop) {
-    const T = [...pop.querySelectorAll('.ptabs button')], P = [...pop.querySelectorAll('.pp3')], tg = document.querySelector('.tgl');
+  // 플랫폼: 버튼 → 대량생산 설명(#pop), 단계 카드 → 단계별 상세(#spop)
+  const pops = [...document.querySelectorAll('.pop')];
+  if (pops.length) {
+    const tg = document.querySelector('.tgl'), cards = [...document.querySelectorAll('.ps3 button')];
     const refresh = () => setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 650);
-    const tab = i => { T.forEach((t, k) => t.setAttribute('aria-selected', k === i)); P.forEach((p, k) => p.hidden = k !== i); refresh(); };
-    const open = (o, i) => { if (i !== undefined) tab(i); pop.classList.toggle('open', o); tg.setAttribute('aria-expanded', o); refresh(); if (o) setTimeout(() => goTo(pop, 'start'), 120); };
-    T.forEach((t, i) => t.onclick = () => tab(i));
-    tg.onclick = () => open(!pop.classList.contains('open'));
-    document.querySelectorAll('.ps3 button').forEach(b => b.onclick = () => open(true, +b.dataset.t));
-    pop.querySelector('.x').onclick = () => { open(false); tg.focus({ preventScroll: true }); goTo(document.querySelector('.ps3'), 'center'); };
+    const P = pops.map(el => {
+      const T = [...el.querySelectorAll('.ptabs button')], S = [...el.querySelectorAll('.pp3')], o = { el, cur: 0 };
+      o.tab = i => { o.cur = i; T.forEach((t, k) => t.setAttribute('aria-selected', k === i)); S.forEach((x, k) => { x.hidden = k !== i; }); mark(); refresh(); };
+      T.forEach((t, i) => { t.onclick = () => o.tab(i); });
+      return o;
+    });
+    const main = P.find(o => o.el.id === 'pop'), step = P.find(o => o.el.id === 'spop'), isO = o => o.el.classList.contains('open');
+    function mark() { if (!step) return; cards.forEach((c, i) => c.setAttribute('aria-expanded', isO(step) && step.cur === i)); tg.setAttribute('aria-expanded', isO(main)); }
+    const show = (o, on) => { P.forEach(q => q.el.classList.toggle('open', q === o && on)); mark(); refresh(); if (on) setTimeout(() => goTo(o.el, 'start'), 640); };
+    tg.onclick = () => show(main, !isO(main));
+    cards.forEach((c, i) => { c.onclick = () => { if (isO(step) && step.cur === i) return show(step, false); step.tab(i); show(step, true); }; });
+    main.el.querySelector('.x').onclick = () => { show(main, false); tg.focus({ preventScroll: true }); goTo(document.querySelector('.ps3'), 'center'); };
+    step.el.querySelector('.x').onclick = () => { show(step, false); cards[step.cur].focus({ preventScroll: true }); goTo(document.querySelector('.ps3'), 'center'); };
   }
 
   // 파이프라인 코드 클릭 → 설명
