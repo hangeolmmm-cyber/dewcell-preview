@@ -390,9 +390,9 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 .histtop .drop-logo{text-align:center}
 .kick{padding-left:0}
 /* 메인 3번째 섹션 (업체 PPT 구성): 라운드 사진 + 오른쪽 글 */
-.fac{background:#f8f0e8;padding:clamp(80px,7vw,132px) 0;overflow:hidden}
+.fac{background:#f8f0e8;padding:clamp(96px,10vw,200px) 0;overflow:hidden}
 .fac .fgrid{padding:0 calc(var(--pad) + var(--ov));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(40px,4.6vw,96px)}
-.fac figure{margin:0;aspect-ratio:1.42;overflow:hidden;clip-path:inset(0 calc(var(--x,0)*1%) 0 0 round 0 clamp(80px,8.4vw,170px) 0 clamp(56px,5.6vw,112px))}
+.fac figure{margin:0;aspect-ratio:1.14;overflow:hidden;clip-path:inset(0 calc(var(--x,0)*1%) 0 0 round 0 clamp(80px,8.4vw,170px) 0 clamp(56px,5.6vw,112px))}
 .fac figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 50%;scale:1.16;translate:0 calc(var(--y,0)*1%);will-change:translate}
 .fac h2 em{font-style:normal;color:var(--amber-d)}
 .fac .lead{margin-top:20px}.fac .btn{margin-top:28px}
