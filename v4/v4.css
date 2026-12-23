@@ -351,7 +351,6 @@ html.lenis,html.lenis body{height:auto}
 html.lenis{scroll-behavior:auto}
 html.lenis.lenis-scrolling iframe{pointer-events:none}
 /* 히어로 2번: 두 연구원이 보이는 위치 */
-@media (max-width:820px){.hs .sl[data-i="1"] .bgv{object-position:72% 50%!important}}
 /* 메인 생산시설(en-aPLT) 섹션 배경: 세포 이미지를 금빛 톤으로 연하게 */
 .fac>.fgrid{position:relative;z-index:1}
 .pltbg{position:absolute;inset:0;opacity:.19;mix-blend-mode:multiply;pointer-events:none}
@@ -387,3 +386,6 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 .nnav a:hover b{color:var(--amber-d)}
 .nback{margin-top:48px;text-align:center}
 @media (max-width:767px){.nfig,.nbody{margin-top:32px}.nfig img{border-radius:14px}.nbody{font-size:17px;line-height:1.8}.nnav{grid-template-columns:1fr;margin-top:56px}.nnav a,.nnav .nx{padding:20px 0;text-align:left;border-left:0}.nnav .nx{border-top:1px solid var(--line)}}
+@media (min-width:821px){.abc .lead{max-width:none}.abc .lead .ln{display:block;white-space:nowrap}}
+.mbox .mph{background-position:50% 0}
+@media (max-width:820px){.hs .sl[data-i="1"] .bgv{object-position:54% 50%!important}}
