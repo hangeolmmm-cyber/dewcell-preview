@@ -353,10 +353,6 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 /* 히어로 2번: 두 연구원이 보이는 위치 */
 /* 메인 생산시설(en-aPLT) 섹션 배경: 세포 이미지를 금빛 톤으로 연하게 */
 .fac>.fgrid{position:relative;z-index:1}
-.pltbg{position:absolute;inset:0;opacity:.19;mix-blend-mode:multiply;pointer-events:none}
-.pltbg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(.85) brightness(1.15)}
-.pltbg::after{content:"";position:absolute;inset:0;background:#d9893a;mix-blend-mode:screen}
-@media (max-width:767px){.pltbg{opacity:.17}}
 /* 이전 HTML이 캐시에 남아 있어도 제거된 배경이 보이지 않게 */
 .hpipe .pbg{display:none}
 /* 뉴스 페이지: 메인과 같은 카드형 */
@@ -395,3 +391,10 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 .sv h1,.sv .crumb{color:#fff;text-shadow:0 1px 14px rgba(32,20,12,.35)}
 .sv .crumb i{color:inherit}
 .ldr .lbg{width:100%;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+/* 메인 3번째 섹션: 흰 배경 + 사각 카드형 이미지(듀셀 톤으로 물들인 세포) */
+.fac{background:#fff}
+.fac figure{position:relative;isolation:isolate;max-width:none;aspect-ratio:4/3;border-radius:24px;background:#fff1df}
+.fac figure img{object-position:50% 50%;filter:grayscale(1) brightness(1.35);mix-blend-mode:multiply}
+.fac figure::after{content:"";position:absolute;inset:0;background:#c9701a;mix-blend-mode:screen;pointer-events:none}
+@media (max-width:1024px){.fac figure{max-width:640px}}
+@media (max-width:767px){.fac figure{border-radius:18px}}
