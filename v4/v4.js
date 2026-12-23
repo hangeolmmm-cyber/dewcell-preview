@@ -70,6 +70,29 @@
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { trio.classList.add('go'); o.disconnect(); } }), { threshold: .45 }).observe(trio);
   }
 
+  // 메인 히어로: 다음 섹션이 덮는 동안 영상이 천천히 물러남, 다 덮이면 숨김
+  const hs = document.querySelector('.hs');
+  // 메인 생산 시설: 스크롤에 맞춰 사진이 오른쪽으로 열리고, 안쪽 사진은 천천히 움직임
+  const fg = document.querySelector('.fac figure');
+  if ((hs || fg) && !rm) {
+    let tick = 0;
+    const cl = v => Math.min(1, Math.max(0, v));
+    const draw = () => {
+      tick = 0; const vh = innerHeight;
+      if (hs) {
+        const o = cl(scrollY / vh); hs.style.visibility = o >= 1 ? 'hidden' : '';
+        hs.querySelectorAll('.bgv').forEach(v => { v.style.scale = 1 + o * .08; });
+      }
+      if (fg) {
+        const r = fg.getBoundingClientRect(); if (r.top > vh * 1.1 || r.bottom < -vh * .1) return;
+        const a = cl((vh - r.top) / (vh * .75)), e = 1 - (1 - a) ** 3, q = cl((vh - r.top) / (vh + r.height));
+        fg.style.setProperty('--x', (1 - e) * 46); fg.style.setProperty('--y', (q - .5) * 13);
+      }
+    };
+    const req = () => { if (!tick) tick = requestAnimationFrame(draw); };
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); draw();
+  }
+
   // 메인 파이프라인 캐러셀
   const car = document.querySelector('.pcar');
   if (car) {
