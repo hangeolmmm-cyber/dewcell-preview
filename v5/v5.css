@@ -428,3 +428,7 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 .histtop{text-align:left}
 .histtop .drop-logo{text-align:center}
 .kick{padding-left:0}
+/* B안 히어로 1: 금빛 분자를 오른쪽에 */
+.hs .sl[data-i="0"] .bgv{transform:translate(23%,2%) scale(1.5)}
+.hs .sl[data-i="0"]::after{--dim:.34}.hs .sl[data-i="1"]::after{--dim:.28}
+@media (max-width:820px){.hs .sl[data-i="0"] .bgv{transform:translateY(-13%) scale(1.27);object-position:50% 50%}.hs .sl[data-i="1"] .bgv{object-position:50% 50%!important}}
