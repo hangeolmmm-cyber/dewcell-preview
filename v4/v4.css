@@ -397,6 +397,7 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 .fac .ft2{position:relative;z-index:1;max-width:680px}
 .fac h2 em{font-style:normal;color:var(--amber-d)}
 .fac .lead{margin-top:20px}.fac .btn{margin-top:28px}
+@media (min-width:1201px) and (max-width:1640px){.fac .lead{max-width:34vw}}
 @media (max-width:1200px){.fac{display:block;min-height:0;padding:0 0 72px}
 .fac figure{position:relative;width:100%;height:clamp(300px,60vw,600px);-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
 .fac figure img{object-position:70% 50%}.fac .fgrid{padding-inline:0}.fac .ft2{padding:8px calc(var(--pad) + var(--ov)) 0;max-width:none}}
