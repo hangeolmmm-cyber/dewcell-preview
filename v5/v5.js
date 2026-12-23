@@ -72,40 +72,59 @@
 
   // 메인 히어로: 다음 섹션이 덮는 동안 영상이 천천히 물러남, 다 덮이면 숨김
   const hs = document.querySelector('.hs');
-  // 메인 플랫폼: 카드 사진 → 전체 화면 → 수치
+  const cl = v => Math.min(1, Math.max(0, v)), ez = v => v * v * (3 - 2 * v);
+  if (hs && !rm) {
+    let k = 0;
+    const back = () => { k = 0; const o = cl(scrollY / innerHeight); hs.style.visibility = o >= 1 ? 'hidden' : ''; hs.querySelectorAll('.bgv').forEach(v => { v.style.scale = 1 + o * .08; }); };
+    addEventListener('scroll', () => { if (!k) k = requestAnimationFrame(back); }, { passive: true }); back();
+  }
+
+  // 이슬(물방울) → 세포(원) → 화면 전체
+  const dw = document.querySelector('.dws');
+  if (dw) {
+    const st = dw.querySelector('.stage'), vw = dw.querySelector('.dvw'), vd = vw.querySelector('video'), g = dw.querySelector('.dg'), sh = dw.querySelector('.dsh');
+    const L = [...dw.querySelectorAll('.dl')], P = [...dw.querySelectorAll('.dgl path')];
+    let W, H, R, seen = false, loop = 0, small = false;
+    // 반지름 1 기준 윤곽. m=1 물방울, m=0 원
+    const mix = (a, b, m) => a + (b - a) * m;
+    const shape = (m, sx, sy, r, x, y) => {
+      const f = (a, b) => (x + a * sx * r).toFixed(r > 2 ? 1 : 4) + ' ' + (y + b * sy * r).toFixed(r > 2 ? 1 : 4), k = .5523;
+      const tp = mix(-1, -2.035, m), ax = mix(k, .16, m), ay = mix(-1, -1.5, m), bx = mix(1, .985, m), by = mix(-k, -.69, m);
+      return `M${f(0, tp)}C${f(ax, ay)} ${f(bx, by)} ${f(1, 0)}C${f(1, k)} ${f(k, 1)} ${f(0, 1)}C${f(-k, 1)} ${f(-1, k)} ${f(-1, 0)}C${f(-bx, by)} ${f(-ax, ay)} ${f(0, tp)}Z`;
+    };
+    const draw = now => {
+      const b = dw.getBoundingClientRect(), inn = cl(1 - b.top / innerHeight), p = cl(-b.top / (dw.offsetHeight - H));
+      const born = ez(cl((inn - .3) / .7)), m = 1 - ez(cl((p - .1) / .2)), e = cl((p - .36) / .3), big = e * e * (2.2 - 1.2 * e);
+      const full = Math.hypot(W, H) / 2 * 1.04, r = mix(R * mix(.35, 1, born), full, big), calm = 1 - cl(e * 3);
+      const wob = Math.sin(now / 620) * .016 * calm + Math.sin((p - .1) * 60) * .05 * calm * cl((p - .1) / .06) * (1 - cl((p - .24) / .12));
+      const sx = 1 + wob, sy = 1 - wob, x = W / 2, up = (1.035 * m) * r / 2, y = H / 2 + up;
+      const top = (1 + 1.035 * m) * sy * r;
+      vw.style.clipPath = e >= 1 ? 'none' : `path("${shape(m, sx, sy, r, x, y)}")`;
+      // 물방울이 작을 때는 영상도 줄여 안에 세포가 비치게
+      const hh = (top + sy * r) / 2, z = Math.min(1, 1.3 * Math.max(hh / (H / 2), sx * r / (W / 2)));
+      vd.style.transform = z >= 1 ? 'none' : `scale(${z})`;
+      const u = shape(m, sx, sy, 1, 0, 0); P.forEach(q => q.setAttribute('d', u));
+      g.setAttribute('transform', `translate(${x} ${y}) scale(${r})`); g.style.opacity = 1 - ez(cl(e / .75));
+      sh.style.transform = `translate(${x}px,${y + r * 1.42}px) scale(${r * 1.05},${r * .2})`; sh.style.opacity = born * (1 - cl(e * 4));
+      const t = ez(cl((p - .64) / .16)); small = p < .37; dw.style.setProperty('--t', t);
+      dw.querySelector('.dtx').style.visibility = t ? '' : 'hidden';
+      const gone = 1 - cl(e * 3.4), a1 = ez(cl((inn - .7) / .3)) * mix(.22, 1, m) * gone, a2 = ez(cl((p - .16) / .14)) * gone;
+      const off = R * 1.06 + (W > 820 ? W * .045 : 14) + (r - R) * (e > 0 ? 1 : 0);
+      [[L[0], a1, -1], [L[1], a2, 1]].forEach(([n, a, d]) => { n.style.opacity = a; n.style.transform = `translateY(calc(-50% + ${(1 - Math.min(1, a / Math.max(gone, .01) + (d < 0 ? 1 : 0))) * 24}px))`; n.style.top = H / 2 + 'px'; n.style[d < 0 ? 'right' : 'left'] = W / 2 + off + 'px'; });
+    };
+    const run = t => { draw(t); loop = seen && small ? requestAnimationFrame(run) : 0; };
+    const kick = () => { if (seen && !loop) loop = requestAnimationFrame(run); };
+    const size = () => { dw.classList.toggle('mo', !rm && innerHeight >= 480); W = st.clientWidth; H = st.clientHeight; R = W > 820 ? Math.min(H * .2, W * .13) : Math.min(W * .185, H * .15); if (!rm && dw.classList.contains('mo')) draw(performance.now()); else { [vw, vd].forEach(n => n.removeAttribute('style')); dw.style.removeProperty('--t'); } };
+    size();
+    if (!rm) { addEventListener('resize', size); addEventListener('load', size); addEventListener('scroll', () => { if (dw.classList.contains('mo')) kick(); }, { passive: true }); }
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) { if (!rm) vd.play().catch(() => {}); if (dw.classList.contains('mo')) kick(); } else vd.pause(); }, { rootMargin: '15%' }).observe(dw);
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+
+  // 플랫폼: 세포 영상 이어 재생 + 수치 올라감
   const pf = document.querySelector('.pfs');
-  if (pf && !rm) {
-    const im = pf.querySelector('.pim'), tx = pf.querySelector('.ptx .wrap'), rows = [...pf.querySelectorAll('.pnum>div')];
-    const num = rows.map(r => { const s = r.querySelector('[data-n]'); return { r, s, n: +s.dataset.n, d: +(s.dataset.d || 0) }; });
-    const cl = v => Math.min(1, Math.max(0, v)), ez = v => v * v * (3 - 2 * v);
-    let A, H, tick = 0;
-    const measure = () => {
-      const st = pf.querySelector('.stage'), W = st.clientWidth, cs = getComputedStyle(tx), b = tx.getBoundingClientRect(), sb = st.getBoundingClientRect();
-      const pad = b.left - sb.left + parseFloat(cs.paddingLeft); H = st.clientHeight;
-      pf.classList.toggle('mo', innerHeight >= 560);
-      A = W <= 820 ? { t: Math.min(b.bottom - sb.top + 30, H - 190), r: pad, b: 32, l: pad, q: 18 } : { t: H * .17, r: pad, b: H * .12, l: W * .53, q: 24 };
-      draw();
-    };
-    const draw = () => {
-      tick = 0;
-      const top = pf.getBoundingClientRect().top, vh = innerHeight;
-      if (hs) {
-        const o = cl(scrollY / vh); hs.style.visibility = o >= 1 ? 'hidden' : '';
-        hs.querySelectorAll('.bgv').forEach(v => { v.style.scale = 1 + o * .08; });
-      }
-      if (top > vh * 1.2 || top < -pf.offsetHeight - vh) return;
-      const on = pf.classList.contains('mo'), p = on ? cl(-top / (pf.offsetHeight - H)) : 1;
-      const e = ez(cl(p / .56)), k = 1 - e;
-      im.style.clipPath = e >= 1 ? 'none' : `inset(${A.t * k}px ${A.r * k}px ${A.b * k}px ${A.l * k}px round ${A.q * k}px)`;
-      pf.style.setProperty('--e', e); pf.style.setProperty('--dim', .46 * cl(e * 2.4));
-      num.forEach((o, i) => {
-        const q = ez(cl((p - .5 - i * .05) / .26));
-        o.r.style.opacity = q; o.r.style.translate = `0 ${(1 - q) * 46}px`;
-        o.s.textContent = (o.n * q).toFixed(o.d);
-      });
-    };
-    // 세포 영상: 화면에 보일 때만 재생, 끝나기 전에 다음 영상과 겹쳐 이어짐
-    const V = [...pf.querySelectorAll('.pim video')]; let act = 0, seen = false;
+  if (pf) {
+    const V = [...pf.querySelectorAll('.pim video')]; let act = 0;
     V.forEach((v, i) => {
       v.playbackRate = v.defaultPlaybackRate = .8;
       v.addEventListener('timeupdate', () => {
@@ -114,11 +133,12 @@
         V[act].classList.add('on'); v.classList.remove('on');
       });
     });
-    new IntersectionObserver(es => { seen = es[0].isIntersecting; V.forEach((v, i) => { if (!seen) v.pause(); else if (i === act) v.play().catch(() => {}); }); }, { rootMargin: '20%' }).observe(pf);
-    const req = () => { if (!tick) tick = requestAnimationFrame(draw); };
-    measure(); addEventListener('scroll', req, { passive: true }); addEventListener('resize', measure); addEventListener('load', measure);
-    if (document.fonts) document.fonts.ready.then(measure);
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
+    if (!rm) {
+      new IntersectionObserver(es => V.forEach((v, i) => { if (!es[0].isIntersecting) v.pause(); else if (i === act) v.play().catch(() => {}); }), { rootMargin: '20%' }).observe(pf);
+      const N = [...pf.querySelectorAll('[data-n]')], put = q => N.forEach(s => { s.textContent = (+s.dataset.n * q).toFixed(+(s.dataset.d || 0)); });
+      put(0);
+      new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); const t0 = performance.now(); const f = t => { const q = cl((t - t0) / 1500); put(1 - Math.pow(1 - q, 3)); if (q < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }, { threshold: .4 }).observe(pf.querySelector('.pnum'));
+    }
   }
 
   // 메인 파이프라인 캐러셀
