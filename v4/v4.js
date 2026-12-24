@@ -148,6 +148,15 @@
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); draw();
   }
 
+  // 회사소개 숫자: 보이면 영상 재생 + 숫자 올라감
+  const nb = document.querySelector('.nbs');
+  if (nb && !rm) {
+    const v = nb.querySelector('.nbv'), N = [...nb.querySelectorAll('[data-n]')], put = q => N.forEach(s => { const n = +s.dataset.n, f = n > 1000 ? n - 21 : 0; s.textContent = (f + (n - f) * q).toFixed(+s.dataset.d); });
+    new IntersectionObserver(e => { e[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { rootMargin: '15%' }).observe(nb);
+    put(0);
+    new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); let t0 = 0; const f = t => { t0 = t0 || t; const q = cl((t - t0) / 1500); put(1 - (1 - q) ** 3); if (q < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }, { threshold: .3 }).observe(nb.querySelector('.nbl'));
+  }
+
   // 메인 파이프라인 캐러셀
   const car = document.querySelector('.pcar');
   if (car) {
