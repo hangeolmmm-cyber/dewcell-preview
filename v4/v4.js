@@ -67,7 +67,7 @@
   const trio = document.querySelector('.trio');
   if (trio && !rm && 'IntersectionObserver' in window) {
     trio.classList.add('mo');
-    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { trio.classList.add('go'); o.disconnect(); } }), { threshold: .45 }).observe(trio);
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting && !trio.closest('.abx.mo')) { trio.classList.add('go'); o.disconnect(); } }), { threshold: .45 }).observe(trio);
   }
 
   // 메인 히어로: 다음 섹션이 덮는 동안 영상이 천천히 물러남, 다 덮이면 숨김
@@ -83,11 +83,31 @@
     o.set = f => { if (f === o.on) return; o.on = f; V.forEach((v, i) => { if (!f) v.pause(); else if (i === o.act && !rm) v.play().catch(() => {}); }); };
     return o;
   });
+  let fill = null;
   const ax = document.querySelector('.abx'), fs = document.querySelector('.fst');
   if (ax) {
     // 영상 속 방울이 DewCell 심볼 바로 아래로 떨어지도록 영상 가운데를 맞춤
-    const sy = ax.querySelector('.dc .mv'), fit = () => { const a = ax.getBoundingClientRect(), r = sy.getBoundingClientRect(); ax.style.setProperty('--vw', Math.max(a.width, 2 * (r.left + r.width / 2 - a.left)) + 'px'); };
-    fit(); addEventListener('resize', fit); addEventListener('load', fit);
+    const pn = ax.querySelector('.pnl'), sy = ax.querySelector('.dc .mv'), vb = ax.querySelector('.xf'), tr = ax.querySelector('.trio');
+    let W, H, cx, hd;
+    const fit = () => {
+      ax.classList.remove('mo'); const tall = pn.offsetHeight > innerHeight + 1;
+      ax.classList.toggle('mo', !rm && !tall && innerHeight >= 560);
+      const b = pn.getBoundingClientRect(), r = sy.getBoundingClientRect(), h = document.querySelector('.hd');
+      W = b.width; H = b.height; cx = Math.max(W / 2, r.left + r.width / 2 - b.left); hd = h ? h.offsetHeight : 0;
+      ax.style.setProperty('--vw', 2 * cx + 'px'); fill(); if (window.ScrollTrigger) ScrollTrigger.refresh();
+    };
+    // 가운데 작은 카드로 시작해 스크롤에 맞춰 화면을 채우고, 다 채워지면 글이 나타남
+    fill = () => {
+      if (!ax.classList.contains('mo')) { pn.style.clipPath = vb.style.transform = ''; return; }
+      const top = ax.getBoundingClientRect().top, p = cl(-top / (ax.offsetHeight - H)), inn = cl(1 - top / H);
+      const u = cl(p / .55), e = u * u * (3 - 2 * u), t = cl((p - .5) / .2), s = .86 + .14 * inn, m = W <= 820;
+      const w = W * (m ? .74 : .46) * s, h = H * (m ? .46 : .54) * s, k = 1 - e, y0 = (H - hd - h) / 2 + hd, x0 = (W - w) / 2;
+      pn.style.clipPath = e >= 1 ? 'none' : `inset(${y0 * k}px ${x0 * k}px ${(H - y0 - h) * k}px round ${(m ? 28 : 44) * Math.min(1, k * 2)}px)`;
+      vb.style.transform = `translateX(${(W / 2 - cx) * k}px)`;
+      ax.style.setProperty('--e', e); ax.style.setProperty('--t', t * t * (3 - 2 * t)); ax.style.setProperty('--y', p);
+      if (t > .25) tr.classList.add('go');
+    };
+    fit(); addEventListener('resize', fit); addEventListener('load', fit); if (document.fonts) document.fonts.ready.then(fit);
   }
   if (ax) new IntersectionObserver(e => xf.find(o => ax.contains(o.b)).set(e[0].isIntersecting), { rootMargin: '10%' }).observe(ax);
 
@@ -121,10 +141,7 @@
         const o = cl(scrollY / vh); hs.style.visibility = o >= 1 ? 'hidden' : '';
         hs.querySelectorAll('.bgv').forEach(v => { v.style.scale = 1 + o * .08; });
       }
-      if (ax) {
-        const r = ax.getBoundingClientRect();
-        if (r.top < vh * 1.1 && r.bottom > -vh * .1) { const a = cl((vh - r.top) / vh); ax.style.setProperty('--k', 1 - a * a * (3 - 2 * a)); ax.style.setProperty('--y', -r.top / vh); }
-      }
+      if (fill) fill();
       if (step) step();
     };
     const req = () => { if (!tick) tick = requestAnimationFrame(draw); };
