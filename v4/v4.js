@@ -84,6 +84,11 @@
     return o;
   });
   const ax = document.querySelector('.abx'), fs = document.querySelector('.fst');
+  if (ax) {
+    // 영상 속 방울이 DewCell 심볼 바로 아래로 떨어지도록 영상 가운데를 맞춤
+    const sy = ax.querySelector('.dc .mv'), fit = () => { const a = ax.getBoundingClientRect(), r = sy.getBoundingClientRect(); ax.style.setProperty('--vw', Math.max(a.width, 2 * (r.left + r.width / 2 - a.left)) + 'px'); };
+    fit(); addEventListener('resize', fit); addEventListener('load', fit);
+  }
   if (ax) new IntersectionObserver(e => xf.find(o => ax.contains(o.b)).set(e[0].isIntersecting), { rootMargin: '10%' }).observe(ax);
 
   // 생산 3단계: PC는 스크롤, 모바일은 자동으로 넘어감
