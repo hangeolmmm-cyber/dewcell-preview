@@ -495,3 +495,4 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 /* 메인 히어로: 제목 두 줄, 글과 번호 가운데 */
 @media (min-width:821px){.hs .hcopy{text-align:center}.hs .hcopy .sk{padding-left:0}.hs .hcopy .st{white-space:nowrap}.hs .hcopy .se{margin-inline:auto}}
 .hs .hctl{justify-content:center}
+.abx h2 .en{display:inline-block;margin-left:.36em;font-size:.5em;font-weight:600;letter-spacing:0;line-height:1;color:var(--amber-d)}
