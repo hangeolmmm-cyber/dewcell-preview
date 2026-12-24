@@ -26,7 +26,7 @@ section.ab{position:relative;overflow:hidden;background:#f8e6d0;min-height:0!imp
 .ab>.wrap{position:relative;z-index:2}
 .ab .homeabout{align-items:center}
 .ab .kick,.ldr .kick{display:flex;align-items:center;gap:14px}
-.ab .kick::after,.ldr .kick::after{content:"";width:72px;height:1px;background:var(--amber);opacity:.6}
+.ab .kick::after{content:"";width:72px;height:1px;background:var(--amber);opacity:.6}
 .orb{position:relative;padding:clamp(48px,5vw,84px) 0 clamp(84px,7vw,120px)}
 .orb::before{content:"";position:absolute;left:50%;top:0;width:min(116%,720px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,rgba(255,252,246,.88) 0%,rgba(255,250,241,.62) 44%,rgba(255,250,241,.18) 64%,transparent 70%);-webkit-mask-image:linear-gradient(#000 45%,transparent 78%);mask-image:linear-gradient(#000 45%,transparent 78%)}
 .orb::after{content:"";position:absolute;left:50%;top:0;width:min(104%,640px);aspect-ratio:1;translate:-50% 0;border-radius:50%;border:2px solid rgba(255,255,255,.95);box-shadow:0 0 26px 4px rgba(255,244,224,.95),inset 0 0 34px rgba(255,240,216,.9);-webkit-mask-image:linear-gradient(#000 30%,transparent 62%);mask-image:linear-gradient(#000 30%,transparent 62%)}
@@ -115,7 +115,7 @@ section.ab{position:relative;overflow:hidden;background:#f8e6d0;min-height:0!imp
 .ldr .lbg{position:absolute;right:0;top:0;width:78%;height:560px;object-fit:cover;transform:scaleX(-1);-webkit-mask-image:linear-gradient(#000 35%,transparent),linear-gradient(90deg,#000 45%,transparent);mask-image:linear-gradient(#000 35%,transparent),linear-gradient(90deg,#000 45%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;opacity:.95}
 .ldr>.wrap{position:relative;z-index:1}
 .ldr .head{margin-bottom:clamp(56px,6vw,96px)}
-.ldr .h2{font-size:var(--fs-h1)}
+
 .ldr .lead5{gap:clamp(16px,1.6vw,28px)}
 .ldr .lp{position:relative;border-bottom:1px solid #d9c3a8;padding-bottom:22px}
 .ldr .lp .ph{border-radius:6px;aspect-ratio:3/4.1;background:#e9e1d8}
@@ -434,3 +434,6 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 .ovtbl>div:last-child,.lxi dl div:last-child,.ptbl .grp:last-child,.nnav{border-bottom:0}
 .bbs tbody tr:last-child,.bbs tbody tr:last-child td{border-bottom:0}
 .ceo .sign{border-top:0;padding-top:0;margin-top:36px}
+
+/* 모든 섹션의 왼쪽·오른쪽 시작선을 헤더 로고 선(--pad) 하나로 통일 */
+:root{--ov:0px}
