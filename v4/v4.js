@@ -157,6 +157,13 @@
     new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); let t0 = 0; const f = t => { t0 = t0 || t; const q = cl((t - t0) / 1500); put(1 - (1 - q) ** 3); if (q < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }, { threshold: .3 }).observe(nb.querySelector('.nbl'));
   }
 
+  // 경영진: 사진을 누르거나 마우스를 올리면 다른 포즈
+  document.querySelectorAll('.lph').forEach(b => {
+    const set = v => b.setAttribute('aria-pressed', v), hov = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    if (hov) { b.addEventListener('pointerenter', () => set(true)); b.addEventListener('pointerleave', () => set(false)); }
+    b.addEventListener('click', () => set(b.getAttribute('aria-pressed') !== 'true'));
+  });
+
   // 메인 파이프라인 캐러셀
   const car = document.querySelector('.pcar');
   if (car) {
