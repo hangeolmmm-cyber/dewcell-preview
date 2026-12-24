@@ -406,6 +406,7 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 .eqn .op{height:var(--h);display:flex;align-items:center;font-size:clamp(28px,2.8vw,50px);font-weight:600;color:var(--amber);line-height:1}
 .eqn b{font-size:clamp(22px,1.9vw,34px)}.eqn .dc b{font-size:clamp(26px,2.4vw,44px)}
 .trio.eqn.mo .op{opacity:0}.trio.eqn.go .op{animation:tfade .5s ease .6s both}.trio.eqn.go .o2{animation-delay:.95s}
+.eqn small{color:#5a3014!important;text-shadow:0 0 10px rgba(255,244,226,.95),0 0 4px rgba(255,244,226,.9)}.eqn .dc b{text-shadow:0 0 14px rgba(255,244,226,.75)}
 /* 유리 방울 */
 .bub{position:absolute;inset:0;z-index:1;pointer-events:none}
 .bub i{position:absolute;border-radius:50%;width:var(--w);aspect-ratio:1;left:var(--l);top:var(--t);translate:0 calc(var(--y,0)*var(--m)*1px);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,.25) 13%,transparent 26%),radial-gradient(circle at 68% 76%,rgba(255,226,180,.75),transparent 34%),radial-gradient(circle,rgba(255,255,255,.04) 52%,rgba(255,255,255,.5) 68%,rgba(236,186,124,.35) 71%,transparent 72%);animation:bubf 6s ease-in-out infinite alternate}
@@ -417,7 +418,7 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 @keyframes bubf{from{transform:translateY(-7px)}to{transform:translateY(9px)}}
 @media (prefers-reduced-motion:reduce){.bub i{animation:none}}
 @media (max-width:1024px){.abx .pnl{align-items:flex-start}
-.abx .xf video{object-position:50% 50%}.abx .xf{width:100%;top:auto;bottom:0;height:62%}
+.abx .xf video{object-position:50% 40%}.abx .xf{top:auto;bottom:0;height:62%}
 .abx .pnl::after{background:linear-gradient(180deg,#fdf2e6 0%,#fdf0e2 40%,rgba(253,238,221,.55) 62%,rgba(253,238,221,0) 86%)}
 .abg2{grid-template-columns:minmax(0,1fr);gap:48px;padding:calc(var(--hd) + 56px) var(--pad) 230px}
 .trio.eqn{translate:none;--h:clamp(92px,25vw,150px)}
