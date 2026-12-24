@@ -491,3 +491,7 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 
 /* 모든 섹션의 왼쪽·오른쪽 시작선을 헤더 로고 선(--pad) 하나로 통일 */
 :root{--ov:0px}
+
+/* 메인 히어로: 제목 두 줄, 글과 번호 가운데 */
+@media (min-width:821px){.hs .hcopy{text-align:center}.hs .hcopy .sk{padding-left:0}.hs .hcopy .st{white-space:nowrap}.hs .hcopy .se{margin-inline:auto}}
+.hs .hctl{justify-content:center}
