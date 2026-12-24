@@ -549,3 +549,11 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 .ltx p+p{margin-top:16px}
 .ltx h2+p{color:var(--ink);font-weight:500}
 @media (max-width:820px){.lrow{grid-template-columns:minmax(0,1fr);gap:28px}.lph{aspect-ratio:1/1.08}.ltx p{font-size:16px;line-height:1.8}}
+/* 메뉴의 CONTACT US 버튼 */
+.gnb>div:last-child>a,.home .gnb>div:last-child>a{display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:22px;background:#3a2318;color:#fff;font-weight:600;letter-spacing:.01em;box-shadow:none;transition:background-color .3s ease,color .3s ease}
+.gnb>div:last-child:hover>a,.gnb>div:last-child>a.on{background:var(--amber-d);color:#fff;box-shadow:none}
+.home .hd.top .gnb>div:last-child>a{background:#fff;color:#3a2318;text-shadow:none}
+.home .hd.top .gnb>div:last-child:hover>a{background:var(--amber-d);color:#fff}
+.gnb>div:last-child>a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.gnb>div:last-child{margin-left:-8px}
+.gnb>div:last-child .drop{left:auto;right:0;translate:none}
