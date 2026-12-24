@@ -72,22 +72,55 @@
 
   // 메인 히어로: 다음 섹션이 덮는 동안 영상이 천천히 물러남, 다 덮이면 숨김
   const hs = document.querySelector('.hs');
-  // 메인 생산 시설: 스크롤에 맞춰 사진이 오른쪽으로 열리고, 안쪽 사진은 천천히 움직임
-  const fg = document.querySelector('.fac figure');
-  if ((hs || fg) && !rm) {
+  const cl = v => Math.min(1, Math.max(0, v));
+  // 겹쳐 이어지는 반복 영상: 보일 때만 재생
+  const xf = [...document.querySelectorAll('.xf')].map(b => {
+    const V = [...b.querySelectorAll('video')], o = { b, act: 0, on: false };
+    V.forEach((v, i) => v.addEventListener('timeupdate', () => {
+      if (i !== o.act || !v.duration || v.duration - v.currentTime > 1.05) return;
+      o.act = 1 - i; const n = V[o.act]; n.currentTime = 0; n.play().catch(() => {}); n.classList.add('on'); v.classList.remove('on');
+    }));
+    o.set = f => { if (f === o.on) return; o.on = f; V.forEach((v, i) => { if (!f) v.pause(); else if (i === o.act && !rm) v.play().catch(() => {}); }); };
+    return o;
+  });
+  const ax = document.querySelector('.abx'), fs = document.querySelector('.fst');
+  if (ax) new IntersectionObserver(e => xf.find(o => ax.contains(o.b)).set(e[0].isIntersecting), { rootMargin: '10%' }).observe(ax);
+
+  // 생산 3단계: PC는 스크롤, 모바일은 자동으로 넘어감
+  let step = null;
+  if (fs) {
+    const I = [...fs.querySelectorAll('.fsl li')], M = [...fs.querySelectorAll('.fl')], S = [...fs.querySelectorAll('.fsm img')], n = I.length;
+    let cur = 0, seen = false, tm = 0, t0 = 0;
+    const play = () => M.forEach((m, i) => { const o = xf.find(x => m.contains(x.b)); if (o) o.set(seen && i === cur); });
+    const go = i => {
+      if (i !== cur) { cur = i; [I, M, S].forEach(L => L.forEach((x, k) => x.classList.toggle('on', k === i))); I.forEach((x, k) => { const b = x.querySelector('button'); k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }); }
+      play();
+    };
+    const bar = (i, q) => I.forEach((x, k) => x.style.setProperty('--p', k < i ? 1 : k === i ? q : 0));
+    const sticky = () => fs.classList.contains('mo');
+    const auto = t => { tm = 0; if (!seen || sticky() || rm) return; if (!t0) t0 = t; const q = (t - t0) / 5000; if (q >= 1) { t0 = t; go((cur + 1) % n); } else bar(cur, q); tm = requestAnimationFrame(auto); };
+    const mode = () => { fs.classList.toggle('mo', !rm && innerWidth > 1024 && innerHeight >= 680); if (window.ScrollTrigger) ScrollTrigger.refresh(); if (sticky()) step(); else if (!tm && !rm) { t0 = 0; tm = requestAnimationFrame(auto); } if (rm) bar(cur, 1); };
+    step = () => { if (!sticky()) return; const p = cl(-fs.getBoundingClientRect().top / (fs.offsetHeight - innerHeight)) * n, i = Math.min(n - 1, Math.floor(p)); if (i !== cur) go(i); bar(i, p - i); };
+    I.forEach((x, i) => x.querySelector('button').addEventListener('click', () => {
+      if (sticky()) { const y = fs.getBoundingClientRect().top + scrollY + (fs.offsetHeight - innerHeight) * (i + .35) / n; ln ? ln.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' }); }
+      else { t0 = 0; go(i); bar(i, rm ? 1 : 0); }
+    }));
+    new IntersectionObserver(e => { seen = e[0].isIntersecting; play(); if (seen && !tm && !sticky() && !rm) { t0 = 0; tm = requestAnimationFrame(auto); } }, { rootMargin: '5%' }).observe(fs);
+    mode(); let w = innerWidth, h = innerHeight; addEventListener('resize', () => { if (innerWidth === w && Math.abs(innerHeight - h) < 120) return; w = innerWidth; h = innerHeight; mode(); });
+  }
+  if ((hs || fs) && !rm) {
     let tick = 0;
-    const cl = v => Math.min(1, Math.max(0, v));
     const draw = () => {
       tick = 0; const vh = innerHeight;
       if (hs) {
         const o = cl(scrollY / vh); hs.style.visibility = o >= 1 ? 'hidden' : '';
         hs.querySelectorAll('.bgv').forEach(v => { v.style.scale = 1 + o * .08; });
       }
-      if (fg) {
-        const r = fg.getBoundingClientRect(); if (r.top > vh * 1.1 || r.bottom < -vh * .1) return;
-        const a = cl((vh - r.top) / (vh * .75)), e = 1 - (1 - a) ** 3, q = cl((vh - r.top) / (vh + r.height));
-        fg.style.setProperty('--x', (1 - e) * 46); fg.style.setProperty('--y', (q - .5) * 13);
+      if (ax) {
+        const r = ax.getBoundingClientRect();
+        if (r.top < vh * 1.1 && r.bottom > -vh * .1) { const a = cl((vh - r.top) / vh); ax.style.setProperty('--k', 1 - a * a * (3 - 2 * a)); ax.style.setProperty('--y', -r.top / vh); }
       }
+      if (step) step();
     };
     const req = () => { if (!tick) tick = requestAnimationFrame(draw); };
     addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); draw();
