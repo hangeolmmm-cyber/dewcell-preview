@@ -557,3 +557,15 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 .gnb>div:last-child>a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .gnb>div:last-child{margin-left:-8px}
 .gnb>div:last-child .drop{left:auto;right:0;translate:none}
+/* ---------- 파이프라인: 설명을 항상 펼쳐 보여줌 ---------- */
+.ptbl .row{align-items:start;row-gap:20px;padding:34px 0 38px}
+.ptbl .cat{padding-top:36px}
+.cno b{display:block;font-size:22px;line-height:1.35;letter-spacing:-.02em;color:var(--ink)}
+.cno small{display:block;margin-top:2px;font-size:16px;color:var(--soft)}
+.ptbl .ind{font-size:18px;font-weight:600;line-height:1.55;color:var(--ink)}
+.ptbl .ind small{font-size:16px;font-weight:400}
+.ptbl .pg{padding-top:9px}
+.ptbl .det{display:block;grid-column:2/-1;margin:0;padding:0;border:0;border-radius:0;background:none}
+.ptbl .det h4{margin:0 0 6px;font-size:16px;font-weight:600;color:var(--amber-d)}
+.ptbl .det p{max-width:none;font-size:16px;line-height:1.8;color:var(--soft);word-break:keep-all;text-wrap:pretty}
+@media (max-width:1024px){.ptbl .cat{padding-top:0}.ptbl .row{padding:26px 0 30px;row-gap:14px}.ptbl .det{grid-column:1/-1;margin-top:6px}.ptbl .pg{padding-top:2px}}
