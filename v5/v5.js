@@ -78,8 +78,8 @@
   if (fl && matchMedia('(hover:hover) and (pointer:fine)').matches) {
     const I = $$('img', fl); let x = 0, y = 0, tx = 0, ty = 0, on = false, id = 0;
     const mv = () => { x += (tx - x) * .14; y += (ty - y) * .14; fl.style.transform = `translate(${x}px,${y}px)`; id = on || Math.abs(tx - x) > .5 ? requestAnimationFrame(mv) : 0; };
-    $$('.pl li a').forEach(a => { a.addEventListener('pointerenter', e => { if (!on) { x = e.clientX + innerWidth * .15; y = e.clientY; } on = true; fl.classList.add('on'); I.forEach((n, k) => n.classList.toggle('on', k === +a.dataset.k)); if (!id) id = requestAnimationFrame(mv); }); });
-    $('.pl ul').addEventListener('pointermove', e => { tx = Math.min(innerWidth * .87, e.clientX + innerWidth * .15); ty = e.clientY; });
+    $$('.pl li a').forEach(a => { a.addEventListener('pointerenter', e => { if (!on) { x = innerWidth * .68; y = e.clientY; } on = true; fl.classList.add('on'); I.forEach((n, k) => n.classList.toggle('on', k === +a.dataset.k)); if (!id) id = requestAnimationFrame(mv); }); });
+    $('.pl ul').addEventListener('pointermove', e => { tx = innerWidth * (.68 + (e.clientX / innerWidth - .5) * .03); ty = e.clientY; });
     const off = () => { on = false; fl.classList.remove('on'); }; $('.pl ul').addEventListener('pointerleave', off); addEventListener('scroll', () => { if (on && !$('.pl ul:hover')) off(); }, { passive: true });
   }
 })();
