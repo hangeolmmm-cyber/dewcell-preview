@@ -482,7 +482,7 @@ html.lenis.lenis-scrolling iframe{pointer-events:none}
 @media (max-width:767px){.sd3{grid-template-columns:1fr;gap:36px}.two{grid-template-columns:1fr;gap:12px}.cfl{gap:18px}.cfl figure+figure::before{left:-14px;width:7px;height:7px}.cfl figcaption{font-size:13px;letter-spacing:-.06em}#spop .ptabs{margin-right:52px}#spop .ptabs button{font-size:15px;padding:0 15px}}
 .pop{scroll-margin-top:110px}
 /* 연혁: 연도 숫자와 첫 월의 글자 윗선 맞춤 */
-@media (min-width:768px){.yr ul{padding-top:14px}}
+@media (min-width:768px){.yr ul{padding-top:22px}}
 /* 카드·목록 맨 아래 라인 제거 (표 안에서 줄을 나누는 선만 유지) */
 .pgrid li,.ldr .lp{border-bottom:0;padding-bottom:0}
 .ovtbl>div:last-child,.lxi dl div:last-child,.ptbl .grp:last-child,.nnav{border-bottom:0}
