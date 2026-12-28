@@ -56,3 +56,5 @@
 .sv .ph,.ps3 img{filter:saturate(.72) sepia(.14)}
 .ps3 a::before{content:"";position:absolute;inset:0;z-index:1;background:#c08340;mix-blend-mode:color;opacity:.2;pointer-events:none}
 .ps3 a::after{z-index:1}.ps3 .c{z-index:2}
+@media (min-width:1025px){.why2 .lead{max-width:36em}}
+@media (max-width:820px){.hs .sl::after,.hs .sl[data-i="1"]::after,.hs .sl[data-i="2"]::after{background:linear-gradient(180deg,rgba(46,25,8,.42) 0,rgba(46,25,8,0) 18%,rgba(46,25,8,0) 34%,rgba(46,25,8,.62) 62%,rgba(46,25,8,.78) 100%)}}
