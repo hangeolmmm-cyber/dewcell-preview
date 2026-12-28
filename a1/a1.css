@@ -1,12 +1,11 @@
 /* DewCell A-1 : A안 구성은 그대로, 색·사진 톤·히어로·글자 강약만 다듬음 (../v4/v4.css 위에 덧씀) */
 :root{--bg:#fbf9f6;--paper:#fff;--peach:#f5f1eb;--ink:#2b1a11;--soft:#6d5a4d;--amber:#e58a24;--amber-d:#b85f0c;--line:#e8e1d9;
- --w:min(1960px,max(1600px,76vw))}
-@media (min-width:1025px){:root{--fs-sec:clamp(38px,3vw,80px);--fs-desc:clamp(17px,.96vw,23px)}}
+ --w:min(1760px,max(1600px,70vw))}
+@media (min-width:1025px){:root{--fs-sec:clamp(36px,calc(36px + 18*(100vw - 1024px)/896),56px);--fs-desc:clamp(17px,calc(17px + 2*(100vw - 1024px)/896),20px)}}
 .wrap{max-width:calc(var(--w) + var(--pad)*2)}
 .hd{background:rgba(251,249,246,.94)}
 .home .hd.top{background-color:rgba(251,249,246,0)}
 .gnb .drop a:hover{background:#f5f1eb}
-@media (min-width:2000px){.kick{font-size:20px}.btn{font-size:18px;min-height:62px;padding:0 32px}.gnb>div>a{font-size:18px}}
 
 /* 히어로: 전체 막을 걷고 글자 뒤만 어둡게 */
 .hs .bgv{filter:saturate(1.28) contrast(1.06)}.hs .sl[data-i="2"] .bgv{filter:saturate(.82) sepia(.12) brightness(1.03)}
@@ -14,12 +13,12 @@
  radial-gradient(ellipse 52% 46% at 50% 53%,rgba(46,25,8,.66) 0,rgba(46,25,8,.56) 38%,rgba(46,25,8,.24) 72%,rgba(46,25,8,0) 100%),
  linear-gradient(180deg,rgba(46,25,8,.5) 0,rgba(46,25,8,0) 22%,rgba(46,25,8,0) 80%,rgba(46,25,8,.44) 100%)}
 .hs .hcopy .st{text-shadow:0 2px 30px rgba(46,25,8,.5)}
-@media (min-width:1025px){.hs .hcopy .st{font-size:clamp(46px,4vw,104px);line-height:1.26;letter-spacing:-.05em}
- .hs .sk{font-size:clamp(16px,.95vw,22px)}.hs .se{font-size:clamp(18px,1.1vw,26px)}}
+@media (min-width:1025px){.hs .hcopy .st{font-size:clamp(42px,3.5vw,70px);line-height:1.28;letter-spacing:-.05em}
+ .hs .sk{font-size:clamp(16px,.9vw,18px)}.hs .se{font-size:clamp(17px,1vw,20px)}}
 
 /* Dew + Cell: 살구색은 여기에만 */
 .abx{background:#fbf9f6}
-@media (min-width:1025px){.abx h2{font-size:clamp(40px,3.3vw,88px)}.abx .lead{max-width:34em}}
+@media (min-width:1025px){.abx h2{font-size:clamp(38px,3vw,60px)}.abx .lead{max-width:34em}}
 
 /* 플랫폼: 흰 바탕 + 같은 색감의 사진 */
 .fst{background:#fff}
@@ -40,7 +39,6 @@
 .ncard .nth:not(.fit) img,.bbs .nt img{filter:saturate(.7) brightness(1.03)}
 .ncard .nth:not(.fit)::after{opacity:.18}
 .ncard .nth.fit{background:#fff;border-bottom:1px solid #f0ebe4}
-@media (min-width:2000px){.ncard h3{font-size:24px}.ncard p{font-size:18px}}
 .ft{background:#20120a}
 
 /* 하위 페이지 바탕 */
