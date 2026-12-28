@@ -1,0 +1,58 @@
+/* DewCell A-1 : A안 구성은 그대로, 색·사진 톤·히어로·글자 강약만 다듬음 (../v4/v4.css 위에 덧씀) */
+:root{--bg:#fbf9f6;--paper:#fff;--peach:#f5f1eb;--ink:#2b1a11;--soft:#6d5a4d;--amber:#e58a24;--amber-d:#b85f0c;--line:#e8e1d9;
+ --w:min(1960px,max(1600px,76vw))}
+@media (min-width:1025px){:root{--fs-sec:clamp(38px,3vw,80px);--fs-desc:clamp(17px,.96vw,23px)}}
+.wrap{max-width:calc(var(--w) + var(--pad)*2)}
+.hd{background:rgba(251,249,246,.94)}
+.home .hd.top{background-color:rgba(251,249,246,0)}
+.gnb .drop a:hover{background:#f5f1eb}
+@media (min-width:2000px){.kick{font-size:20px}.btn{font-size:18px;min-height:62px;padding:0 32px}.gnb>div>a{font-size:18px}}
+
+/* 히어로: 전체 막을 걷고 글자 뒤만 어둡게 */
+.hs .bgv{filter:saturate(1.28) contrast(1.06)}
+.hs .sl::after,.hs .sl[data-i="1"]::after,.hs .sl[data-i="2"]::after{background:
+ radial-gradient(ellipse 52% 46% at 50% 53%,rgba(46,25,8,.66) 0,rgba(46,25,8,.56) 38%,rgba(46,25,8,.24) 72%,rgba(46,25,8,0) 100%),
+ linear-gradient(180deg,rgba(46,25,8,.5) 0,rgba(46,25,8,0) 22%,rgba(46,25,8,0) 80%,rgba(46,25,8,.44) 100%)}
+.hs .hcopy .st{text-shadow:0 2px 30px rgba(46,25,8,.5)}
+@media (min-width:1025px){.hs .hcopy .st{font-size:clamp(46px,4vw,104px);line-height:1.26;letter-spacing:-.05em}
+ .hs .sk{font-size:clamp(16px,.95vw,22px)}.hs .se{font-size:clamp(18px,1.1vw,26px)}}
+
+/* Dew + Cell: 살구색은 여기에만 */
+.abx{background:#fbf9f6}
+@media (min-width:1025px){.abx h2{font-size:clamp(40px,3.3vw,88px)}.abx .lead{max-width:34em}}
+
+/* 플랫폼: 흰 바탕 + 같은 색감의 사진 */
+.fst{background:#fff}
+.fsm{border-color:#fff;background:#fff}
+.fbig,.fsm,.nth:not(.fit),.ps3 a{isolation:isolate}
+.fbig video,.fl>img{filter:saturate(.62) contrast(1.04) brightness(1.04)}
+.fbig::after,.fsm::after,.nth:not(.fit)::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:#c08340;mix-blend-mode:color;opacity:.5}
+.fsm::after{opacity:.72}
+.fsl li::before{background:#ebe4dc}
+
+/* 파이프라인: 갈색을 더 깊게 */
+.dark.hpipe{background:radial-gradient(ellipse 60% 62% at 50% 66%,#3d2415 0,#20120a 100%)}
+
+/* 소식 */
+.home .screen.peach{background:#f5f1eb}
+.ncard{border-color:transparent;background:#fff}
+.ncard .nth{position:relative}
+.ncard .nth:not(.fit) img,.bbs .nt img{filter:saturate(.7) brightness(1.03)}
+.ncard .nth:not(.fit)::after{opacity:.38}
+.ncard .nth.fit{background:#fff;border-bottom:1px solid #f0ebe4}
+@media (min-width:2000px){.ncard h3{font-size:24px}.ncard p{font-size:18px}}
+.ft{background:#20120a}
+
+/* 하위 페이지 바탕 */
+.ceos,.ldr,.sec.peach{background:#fbf9f6}
+.people{background:#fff}
+#inquiry{background:#f5f1eb}
+.stp{background:#fff}
+.stp:nth-of-type(even){background:#f7f4ef}
+.why2{background:#fbf9f6}
+.why2 .lead{text-shadow:0 0 14px #fbf9f6,0 0 6px #fbf9f6}
+.nbs{background:#20120a}
+.lxi .map{background:#ece7e0}
+.sv .ph,.ps3 img{filter:saturate(.72) sepia(.14)}
+.ps3 a::before{content:"";position:absolute;inset:0;z-index:1;background:#c08340;mix-blend-mode:color;opacity:.34;pointer-events:none}
+.ps3 a::after{z-index:1}.ps3 .c{z-index:2}
