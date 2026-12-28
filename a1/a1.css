@@ -9,7 +9,7 @@
 @media (min-width:2000px){.kick{font-size:20px}.btn{font-size:18px;min-height:62px;padding:0 32px}.gnb>div>a{font-size:18px}}
 
 /* 히어로: 전체 막을 걷고 글자 뒤만 어둡게 */
-.hs .bgv{filter:saturate(1.28) contrast(1.06)}
+.hs .bgv{filter:saturate(1.28) contrast(1.06)}.hs .sl[data-i="2"] .bgv{filter:saturate(.82) sepia(.12) brightness(1.03)}
 .hs .sl::after,.hs .sl[data-i="1"]::after,.hs .sl[data-i="2"]::after{background:
  radial-gradient(ellipse 52% 46% at 50% 53%,rgba(46,25,8,.66) 0,rgba(46,25,8,.56) 38%,rgba(46,25,8,.24) 72%,rgba(46,25,8,0) 100%),
  linear-gradient(180deg,rgba(46,25,8,.5) 0,rgba(46,25,8,0) 22%,rgba(46,25,8,0) 80%,rgba(46,25,8,.44) 100%)}
@@ -26,8 +26,8 @@
 .fsm{border-color:#fff;background:#fff}
 .fbig,.fsm,.nth:not(.fit),.ps3 a{isolation:isolate}
 .fbig video,.fl>img{filter:saturate(.62) contrast(1.04) brightness(1.04)}
-.fbig::after,.fsm::after,.nth:not(.fit)::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:#c08340;mix-blend-mode:color;opacity:.5}
-.fsm::after{opacity:.72}
+.fbig::after,.fsm::after,.nth:not(.fit)::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:#c08340;mix-blend-mode:color;opacity:.26}
+.fsm::after{opacity:.36}.fsm img{filter:saturate(.7)}
 .fsl li::before{background:#ebe4dc}
 
 /* 파이프라인: 갈색을 더 깊게 */
@@ -38,7 +38,7 @@
 .ncard{border-color:transparent;background:#fff}
 .ncard .nth{position:relative}
 .ncard .nth:not(.fit) img,.bbs .nt img{filter:saturate(.7) brightness(1.03)}
-.ncard .nth:not(.fit)::after{opacity:.38}
+.ncard .nth:not(.fit)::after{opacity:.18}
 .ncard .nth.fit{background:#fff;border-bottom:1px solid #f0ebe4}
 @media (min-width:2000px){.ncard h3{font-size:24px}.ncard p{font-size:18px}}
 .ft{background:#20120a}
@@ -54,5 +54,5 @@
 .nbs{background:#20120a}
 .lxi .map{background:#ece7e0}
 .sv .ph,.ps3 img{filter:saturate(.72) sepia(.14)}
-.ps3 a::before{content:"";position:absolute;inset:0;z-index:1;background:#c08340;mix-blend-mode:color;opacity:.34;pointer-events:none}
+.ps3 a::before{content:"";position:absolute;inset:0;z-index:1;background:#c08340;mix-blend-mode:color;opacity:.2;pointer-events:none}
 .ps3 a::after{z-index:1}.ps3 .c{z-index:2}
