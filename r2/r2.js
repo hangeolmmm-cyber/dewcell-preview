@@ -110,7 +110,7 @@
       vd.style.transform = `translateX(${(W / 2 - cx) * (1 - ez(e))}px) scale(${z})`;
       const u = shape(m, sx, sy, 1, 0, 0); P.forEach(q => q.setAttribute('d', u));
       g.setAttribute('transform', `translate(${x} ${y}) scale(${r})`); g.style.opacity = 1 - ez(cl(e / .75));
-      sh.style.transform = `translate(${x}px,${y + r * 1.42}px) scale(${r * 1.05},${r * .2})`; sh.style.opacity = born * (1 - cl(e * 4));
+      sh.style.transform = `translate(${x}px,${y + r * 1.42}px) scale(${r * .0105},${r * .002})`; sh.style.opacity = born * (1 - cl(e * 4));
       const t = ez(cl((p - .64) / .16)); small = p < .37; dw.style.setProperty('--t', t);
       tx.style.visibility = t ? '' : 'hidden'; dw.style.setProperty('--y', p); if (t > .3) tr.classList.add('go');
       const gone = 1 - cl(e * 3.4), a1 = ez(cl((inn - .7) / .3)) * mix(.22, 1, m) * gone, a2 = ez(cl((p - .16) / .14)) * gone;

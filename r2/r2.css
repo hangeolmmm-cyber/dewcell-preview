@@ -14,7 +14,7 @@
 .dws .abx .xf,.dws .xf{height:100%;top:0;bottom:auto;will-change:transform}
 .dws .dvw::after{content:"";position:absolute;inset:0;opacity:var(--t,1);background:linear-gradient(90deg,rgba(253,243,231,.97) 0%,rgba(253,241,227,.9) 28%,rgba(252,236,218,.42) 50%,rgba(252,236,218,0) 66%),linear-gradient(180deg,rgba(253,240,225,.62),rgba(253,240,225,0) 60%)}
 .dws .dgl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}.dws.mo .dgl{display:block}
-.dws .dsh{position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(196,122,28,.42),rgba(214,146,52,.18) 55%,transparent)}
+.dws .dsh{position:absolute;left:-100px;top:-100px;width:200px;height:200px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(196,122,28,.42),rgba(214,146,52,.18) 55%,transparent)}
 .dws .dl{position:absolute;margin:0;opacity:0;color:var(--ink)}
 .dws .dl b{display:block;font-size:clamp(56px,6vw,112px);font-weight:700;line-height:1;letter-spacing:-.045em}
 .dws .dl span{display:block;margin-top:18px;font-size:clamp(16px,1.15vw,20px);line-height:1.5}
