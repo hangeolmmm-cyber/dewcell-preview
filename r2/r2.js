@@ -87,7 +87,7 @@
   // 이슬(물방울) → 세포(원) → 화면 전체
   const dw = document.querySelector('.dws');
   if (dw) {
-    const st = dw.querySelector('.stage'), vw = dw.querySelector('.dvw'), vd = vw.querySelector('.xf'), xo = xf.find(o => o.b === vd), sy = dw.querySelector('.dc .mv'), ct = dw.querySelector('.abg2'), tr = dw.querySelector('.trio'), tx = dw.querySelector('.dtx'), g = dw.querySelector('.dg'), sh = dw.querySelector('.dsh');
+    const st = dw.querySelector('.stage'), vw = dw.querySelector('.dvw'), vd = vw.querySelector('.xf'), xo = xf.find(o => o.b === vd), sy = dw.querySelector('.dc .mv'), ct = dw.querySelector('.abg2'), tr = dw.querySelector('.trio'), tx = dw.querySelector('.dtx'), hint = dw.querySelector('.shint'), g = dw.querySelector('.dg'), sh = dw.querySelector('.dsh');
     const L = [...dw.querySelectorAll('.dl')], P = [...dw.querySelectorAll('.dgl path')];
     let W, H, R, cx = 0, seen = false, loop = 0, small = false;
     // 반지름 1 기준 윤곽. m=1 물방울, m=0 원
@@ -112,7 +112,7 @@
       g.setAttribute('transform', `translate(${x} ${y}) scale(${r})`); g.style.opacity = 1 - ez(cl(e / .75));
       sh.style.transform = `translate(${x}px,${y + r * 1.42}px) scale(${r * .0105},${r * .002})`; sh.style.opacity = born * (1 - cl(e * 4));
       const t = ez(cl((p - .64) / .16)); small = p < .37; dw.style.setProperty('--t', t);
-      tx.style.visibility = t ? '' : 'hidden'; dw.style.setProperty('--y', p); if (t > .3) tr.classList.add('go');
+      tx.style.visibility = t ? '' : 'hidden'; dw.style.setProperty('--y', p); hint.style.opacity = cl((inn - .7) / .25) * (1 - cl((p - .5) / .1)); if (t > .3) tr.classList.add('go');
       const gone = 1 - cl(e * 3.4), a1 = ez(cl((inn - .7) / .3)) * mix(.22, 1, m) * gone, a2 = ez(cl((p - .16) / .14)) * gone;
       const off = R * 1.06 + (W > 820 ? W * .045 : 14) + (r - R) * (e > 0 ? 1 : 0);
       [[L[0], a1, -1], [L[1], a2, 1]].forEach(([n, a, d]) => { n.style.opacity = a; n.style.transform = `translateY(calc(-50% + ${(1 - Math.min(1, a / Math.max(gone, .01) + (d < 0 ? 1 : 0))) * 24}px))`; n.style.top = H / 2 + 'px'; n.style[d < 0 ? 'right' : 'left'] = W / 2 + off + 'px'; });
@@ -182,8 +182,8 @@
 
   // 파이프라인: 설명 펼치기
   document.querySelectorAll('.pmb').forEach(b => {
-    const w = b.closest('.row'), t = b.querySelector('span');
-    b.addEventListener('click', () => { const o = !w.classList.contains('on'); w.classList.toggle('on', o); b.setAttribute('aria-expanded', o); t.textContent = o ? '설명 닫기' : '설명 보기'; });
+    const w = b.closest('.row');
+    b.addEventListener('click', () => { const o = !w.classList.contains('on'); w.classList.toggle('on', o); b.setAttribute('aria-expanded', o); });
   });
 
   // 메인 파이프라인 캐러셀
