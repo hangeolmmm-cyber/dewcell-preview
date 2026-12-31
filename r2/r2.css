@@ -181,3 +181,13 @@ html[lang=en] .lcard .nm small{display:block;margin:2px 0 0}
 @media (min-width:821px){html[lang=en] .hs .hcopy .st{font-size:clamp(40px,3.3vw,66px);line-height:1.2}html[lang=en] .abx h2{font-size:clamp(32px,2.45vw,50px)}}
 @media (max-width:820px){html[lang=en] .hs .hcopy .st{font-size:clamp(22px,6.7vw,42px);line-height:1.25}html[lang=en] .abx h2{font-size:clamp(20px,5.7vw,30px)}}
 @media (max-width:820px){html[lang=en] .dws .dl span{font-size:13px}}
+
+/* 사진 색 보정 걷어내기: 플랫폼 카드·소식·시설은 원본 색, 상단 사진·히어로는 중립 톤 그늘만 */
+.ps3 img,.ps3 li:last-child img,.fl>img,.fbig video,.fsm img,.ncard .nth:not(.fit) img,.bbs .nt img,.sv .ph{filter:none}
+.ps3 a::before,.ps3 li:last-child a::before,.fbig::after,.fsm::after,.nth:not(.fit)::after{content:none}
+.ps3 a::after{background:linear-gradient(180deg,rgba(24,20,17,0) 30%,rgba(24,20,17,.8) 90%)}
+.hs .bgv,.hs .sl[data-i="2"] .bgv{filter:none}
+@media (min-width:821px){.hs .sl::after,.hs .sl[data-i="1"]::after,.hs .sl[data-i="2"]::after{background:linear-gradient(90deg,rgba(24,20,17,.66) 0,rgba(24,20,17,.48) 32%,rgba(24,20,17,.1) 66%,rgba(24,20,17,0) 100%),linear-gradient(180deg,rgba(24,20,17,.44) 0,rgba(24,20,17,0) 22%,rgba(24,20,17,0) 80%,rgba(24,20,17,.38) 100%)}}
+@media (max-width:820px){.hs .sl::after,.hs .sl[data-i="1"]::after,.hs .sl[data-i="2"]::after{background:linear-gradient(180deg,rgba(24,20,17,.42) 0,rgba(24,20,17,0) 18%,rgba(24,20,17,0) 34%,rgba(24,20,17,.62) 62%,rgba(24,20,17,.78) 100%)}}
+.svp::after{background:linear-gradient(90deg,rgba(24,20,17,.7) 0,rgba(24,20,17,.48) 30%,rgba(24,20,17,.12) 62%,rgba(24,20,17,0) 100%)}
+@media (max-width:820px){.svp::after{background:linear-gradient(90deg,rgba(24,20,17,.7),rgba(24,20,17,.3))}}
