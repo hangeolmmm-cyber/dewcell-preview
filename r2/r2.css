@@ -159,8 +159,8 @@ min-height:calc(100svh - var(--hd))!important;padding:var(--py) 0!important;scro
 @media (max-width:820px){.hs .shint{display:none}.dws .shint{bottom:max(34px,6vh)}}
 @media (prefers-reduced-motion:reduce){.shint i{animation:none}}
 /* 경영진 사진: 흰 배경으로 통일 */
-.lpic,.ldp{background:#f3f1f6}
-.lgrid li:nth-child(3) .lpic img,.lgrid li:nth-child(4) .lpic img{filter:brightness(1.07)}
+.lpic,.ldp{background:#f6f4fc}
+
 /* 개인정보 처리방침 */
 .fcp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}.fcp a{color:#fff;font-weight:600;padding:8px 0}.fcp a:hover{text-decoration:underline;text-underline-offset:4px}
 .pvl{display:inline-block;margin-top:4px;padding:6px 0;font-size:15px;font-weight:500;color:var(--amber-d);text-decoration:underline;text-underline-offset:4px}
