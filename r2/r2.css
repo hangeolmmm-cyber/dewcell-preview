@@ -194,12 +194,4 @@ html[lang=en] .lcard .nm small{display:block;margin:2px 0 0}
 
 /* ---------- 입장 효과(r2m.js) ---------- */
 .hx .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}.hx .ln>span{display:block}
-.mkk{position:relative}.mk{display:inline-block}
-.mdrop,.mrip{position:absolute;pointer-events:none;z-index:3;will-change:transform}
-.mdrop{width:13px;height:13px;margin:-7px 0 0 -7px}.mdrop::before{content:"";position:absolute;inset:0;border-radius:0 50% 50% 50%;rotate:45deg;background:radial-gradient(circle at 62% 62%,#ffc673,var(--amber) 70%)}
-.mrip{width:88px;height:24px;margin:-8px 0 0 -44px;border:2px solid var(--amber);border-radius:50%}
-.mnow,.mnow *{transition:none!important}
-.ps3 li::after{transition:opacity .5s}.ps3.mcell li::after{opacity:0}
-.pcar.mgather .pcard{transform:scale(.62)!important;border-radius:200px;transition:none}
-.pcar .pcard{--r:24px}.pcar.mopen .pcard{transition:transform 1.25s cubic-bezier(.2,1.1,.3,1),filter .9s,border-radius 1s var(--ease)}
-@media (prefers-reduced-motion:reduce){.ps3.mcell li::after{opacity:1}}
+.mnow{transition:none!important}
